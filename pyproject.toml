@@ -1,0 +1,55 @@
+[project]
+name = "cuidar-delas"
+version = "0.1.0"
+description = "Apoio à decisão clínica em saúde da mulher"
+readme = "README.md"
+authors = [
+    { name = "samuelmaxi", email = "samuelgaraujo87@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.2",
+    "httpx>=0.29.0",
+    "joblib>=1.6.0",
+    "langchain>=1.5.2",
+    "langchain-community>=0.4.2",
+    "langchain-core>=1.9.1",
+    "langchain-ollama>=1.2.0",
+    "langchain-postgres>=0.0.19",
+    "langchain-text-splitters>=1.2.0",
+    "langgraph>=1.2.25",
+    "pandas>=3.1.2",
+    "prometheus-fastapi-instrumentator>=8.1.0",
+    "psycopg[binary]>=3.3.9",
+    "pydantic-settings>=2.16.4",
+    "pypdf>=7.2.0",
+    "python-multipart>=0.0.34",
+    "pyyaml>=6.0.4",
+    "scikit-learn>=1.9.1",
+    "shap>=0.54.1",
+    "streamlit>=1.68.0",
+    "structlog>=26.1.0",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyter>=1.1.1",
+    "nbconvert>=7.17.2",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: exige serviços externos (Postgres, Ollama, LLM)"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
