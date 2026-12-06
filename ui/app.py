@@ -137,7 +137,7 @@ def _aba_analise(cliente, transcricao: bool):
                                   help="É pseudonimizado antes de ser gravado na auditoria.")
     relato = st.text_area("Relato clínico (opcional)", key="relato", height=120)
     if transcricao:
-        audio = st.file_uploader("Ou envie um áudio do relato", type=["wav", "mp3", "ogg"])
+        audio = st.file_uploader("Ou envie um áudio do relato (WAV)", type=["wav"])
         if audio:
             st.button("Transcrever áudio", on_click=_transcrever, args=(cliente, audio))
         if "erro_transcricao" in st.session_state:

@@ -9,9 +9,12 @@ WORKDIR /app
 
 # Dependências primeiro: esta camada só é refeita se pyproject/uv.lock mudarem.
 COPY pyproject.toml uv.lock README.md ./
-RUN uv sync --frozen --no-dev --no-install-project
+# libasound2: o SDK do Azure Speech (extra `azure`) carrega libasound.so.2 ao ser importado.
+RUN apt-get update && apt-get install -y --no-install-recommends libasound2 \
+    && rm -rf /var/lib/apt/lists/*
+RUN uv sync --frozen --no-dev --no-install-project --extra azure
 COPY src ./src
-RUN uv sync --frozen --no-dev
+RUN uv sync --frozen --no-dev --extra azure
 
 RUN useradd --create-home app && mkdir logs && chown app:app logs
 COPY --chown=app:app models ./models

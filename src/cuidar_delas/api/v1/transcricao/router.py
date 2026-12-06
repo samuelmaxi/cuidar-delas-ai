@@ -12,7 +12,7 @@ from cuidar_delas.relato.transcricao import (
 )
 
 router = APIRouter()
-EXTENSOES = {".wav", ".mp3", ".ogg"}
+EXTENSOES = {".wav"}
 LIMITE = 10 * 1024 * 1024
 
 
@@ -22,14 +22,14 @@ def transcrever_audio(audio: UploadFile, deps: Deps):
         raise HTTPException(503, "Transcrição indisponível: configure CUIDAR_AZURE_SPEECH_KEY.")
     sufixo = Path(audio.filename or "").suffix.lower()
     if sufixo not in EXTENSOES:
-        raise HTTPException(415, "Formato não suportado. Envie .wav, .mp3 ou .ogg.")
+        raise HTTPException(415, "Formato não suportado. Envie um arquivo WAV (.wav).")
     conteudo = audio.file.read(LIMITE + 1)
     if len(conteudo) > LIMITE:
         raise HTTPException(413, "Áudio maior que 10 MB.")
     with tempfile.NamedTemporaryFile(suffix=sufixo, delete=False) as tmp:
-        tmp.write(conteudo)
-    caminho = Path(tmp.name)
+        caminho = Path(tmp.name)
     try:
+        caminho.write_bytes(conteudo)
         return RespostaTranscricao(texto=transcrever(caminho, deps.settings))
     except TranscricaoIndisponivel as exc:
         raise HTTPException(503, f"Transcrição indisponível: {exc}") from exc

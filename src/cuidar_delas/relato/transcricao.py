@@ -23,7 +23,7 @@ def transcrever(caminho_audio: Path, settings: Settings) -> str:
         raise TranscricaoIndisponivel(f"Áudio não encontrado: {caminho_audio}")
     try:
         import azure.cognitiveservices.speech as speechsdk
-    except ImportError as exc:
+    except (ImportError, OSError) as exc:
         raise TranscricaoIndisponivel("SDK ausente: rode `uv sync --extra azure`.") from exc
 
     config = speechsdk.SpeechConfig(

@@ -102,6 +102,8 @@ def test_transcricao_ok_e_apaga_temporario(client, deps, monkeypatch):
 
 def test_transcricao_extensao_e_tamanho(client, deps):
     _sobrescrever(replace(deps, settings=Settings(azure_speech_key="k", azure_speech_region="r")))
+    r = client.post("/api/v1/transcricao", files={"audio": ("a.mp3", b"x", "audio/mpeg")})
+    assert r.status_code == 415 and "WAV" in r.json()["detail"]
     r = client.post("/api/v1/transcricao", files={"audio": ("a.txt", b"x", "text/plain")})
     assert r.status_code == 415
     grande = b"0" * (10 * 1024 * 1024 + 1)
@@ -123,3 +125,15 @@ def test_metrics_e_request_id(client):
     r = client.get("/health", headers={"X-Request-ID": "abc"})
     assert r.headers["X-Request-ID"] == "abc"
     assert "http_requests_total" in client.get("/metrics").text
+
+
+def test_422_nao_vaza_pii_nem_para_resposta_nem_para_auditoria(client, deps):
+    r = client.post("/api/v1/sop/analise", json={"identificador": "Maria Silva CPF 123"})
+    assert r.status_code == 422
+    assert "Maria" not in r.text
+    assert "Maria" not in str(deps.auditoria.chamadas[-1])
+
+
+def test_relato_acima_do_limite_422(client):
+    r = client.post("/api/v1/sop/analise", json={"dados": {}, "relato": "x" * 5001})
+    assert r.status_code == 422
