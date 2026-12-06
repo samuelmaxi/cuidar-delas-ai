@@ -10,6 +10,7 @@ def configurar_logs(nivel: str = "INFO") -> None:
     logging.root.setLevel(numerico)
     structlog.configure(
         processors=[
+            structlog.contextvars.merge_contextvars,
             structlog.stdlib.add_log_level,
             structlog.stdlib.add_logger_name,
             structlog.processors.TimeStamper(fmt="iso"),

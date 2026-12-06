@@ -93,3 +93,21 @@ def deps_sem_vetores(deps):
 @pytest.fixture
 def deps_llm_prescreve(deps):
     return replace(deps, llm=FakeListChatModel(responses=["Prescrevo metformina 500 mg por dia."]))
+
+
+# --- API (Task 9) ---
+
+@pytest.fixture
+def client(deps):
+    from fastapi import Request
+    from fastapi.testclient import TestClient
+
+    from cuidar_delas.api.deps import obter_dependencias
+    from cuidar_delas.api.main import app
+
+    def _override(request: Request):
+        return deps
+
+    app.dependency_overrides[obter_dependencias] = _override
+    yield TestClient(app)
+    app.dependency_overrides.clear()
