@@ -90,3 +90,15 @@ def test_erro_na_analise_mostra_mensagem(api, monkeypatch):
 def test_cliente_formata_erros_de_validacao():
     msg = cli._formatar_detalhe([{"loc": ["body", "dados", "a"], "msg": "maior que 30"}])
     assert "a: maior que 30" in msg
+
+
+def test_resultado_nao_vaza_para_outro_fluxo(api):
+    at = _app()
+    next(b for b in at.button if b.label == "Analisar").click()
+    at = at.run()
+    assert RESPOSTA["rotulo"] in {m.value for m in at.metric}
+    at.radio[0].set_value("SOP — achados compatíveis")
+    at = at.run()
+    assert not at.exception
+    assert RESPOSTA["rotulo"] not in {m.value for m in at.metric}
+    assert RESPOSTA["explicacao"] not in textos(at)

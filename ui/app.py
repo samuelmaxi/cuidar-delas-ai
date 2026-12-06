@@ -1,5 +1,6 @@
 """Interface Streamlit da Cuidar Delas AI. Executar: streamlit run ui/app.py"""
 
+import html
 import sys
 from pathlib import Path
 
@@ -59,11 +60,12 @@ def _formulario(fluxo: str, features: list[dict]) -> dict:
 
 def _grafico_fatores(fatores: list[dict]):
     df = pd.DataFrame(fatores)
-    df["efeito"] = df["contribuicao"].map(lambda c: "aumenta" if c > 0 else "diminui")
+    df = df.reindex(df["contribuicao"].abs().sort_values(ascending=False).index)
+    df["efeito"] = df["contribuicao"].map(lambda c: "aumenta" if c >= 0 else "diminui")
     df["descricao"] = df["label"] + " = " + df["valor"].map(lambda v: f"{v:g}")
     return alt.Chart(df).mark_bar().encode(
         x=alt.X("contribuicao:Q", title="Contribuição para o escore"),
-        y=alt.Y("descricao:N", sort=alt.EncodingSortField("contribuicao", order="descending"),
+        y=alt.Y("descricao:N", sort=df["descricao"].tolist(),
                 title=None),
         color=alt.Color("efeito:N", title="Efeito", scale=alt.Scale(
             domain=["aumenta", "diminui"], range=["#C0392B", "#2E86C1"])),
@@ -76,7 +78,7 @@ def _chip(t: dict) -> str:
     cor = CORES_SEV.get(sev, CORES_SEV["baixa"])
     return (f"<span style='background:{cor};color:#fff;border-radius:12px;padding:2px 10px;"
             f"margin:2px 4px 2px 0;display:inline-block;font-size:0.85rem'>"
-            f"{t['nome']} · {ROTULOS_SEV.get(sev, sev)}</span>")
+            f"{html.escape(str(t['nome']))} · {ROTULOS_SEV.get(sev, sev)}</span>")
 
 
 def _mostrar_resultado(r: dict):
@@ -104,11 +106,13 @@ def _mostrar_resultado(r: dict):
     st.subheader("Fontes")
     for f in r["fontes"] or []:
         pag = f" — p. {f['pagina']}" if f.get("pagina") is not None else ""
-        with st.expander(f"[{f['n']}] {f['titulo']} ({f.get('ano', 's/d')}){pag}"):
+        titulo = f.get("titulo") or f.get("arquivo") or "Fonte"
+        with st.expander(f"[{f['n']}] {titulo} ({f.get('ano') or 's/d'}){pag}"):
             st.write(f["trecho"])
     if not r["fontes"]:
         st.caption("Nenhuma fonte citada.")
     st.caption(f"ID da análise: {r['analise_id']}")
+    st.info(DISCLAIMER, icon="⚕️")
 
 
 def _aba_analise(cliente, transcricao: bool):
@@ -141,21 +145,25 @@ def _aba_analise(cliente, transcricao: bool):
 
     if st.button("Analisar", type="primary"):
         st.session_state.pop("resultado", None)
+        st.session_state.pop("erro_analise", None)
         with st.status("Analisando…", expanded=True) as status:
             try:
                 st.write("Validando dados e executando o modelo…")
-                st.session_state["resultado"] = cliente.analisar(
-                    fluxo, dados, relato, identificador)
+                st.session_state["resultado"] = (fluxo, cliente.analisar(
+                    fluxo, dados, relato, identificador))
                 status.update(label="Análise concluída", state="complete")
             except ErroAPI as e:
                 status.update(label="Falha na análise", state="error")
-                st.session_state["erro_analise"] = e.mensagem
+                st.session_state["erro_analise"] = (fluxo, e.mensagem)
             else:
                 st.session_state.pop("erro_analise", None)
-    if "erro_analise" in st.session_state:
-        st.error(st.session_state["erro_analise"])
-    if "resultado" in st.session_state:
-        _mostrar_resultado(st.session_state["resultado"])
+    # resultado/erro só valem para o fluxo em que foram gerados
+    f_erro, msg = st.session_state.get("erro_analise", (None, None))
+    if f_erro == fluxo:
+        st.error(msg)
+    f_res, res = st.session_state.get("resultado", (None, None))
+    if f_res == fluxo:
+        _mostrar_resultado(res)
 
 
 def _aba_auditoria(cliente):
