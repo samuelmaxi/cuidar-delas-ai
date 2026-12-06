@@ -1,0 +1,22 @@
+{
+  "vencedor": "random_forest",
+  "metrica_central": "recall_maligno",
+  "modelos": {
+    "regressao_logistica": {
+      "cv_recall": 0.8941176470588236,
+      "cv_f1": 0.9183902372137667,
+      "teste_recall": 0.9285714285714286,
+      "teste_precisao": 0.8863636363636364,
+      "teste_f1": 0.9069767441860465,
+      "teste_acuracia": 0.9298245614035088
+    },
+    "random_forest": {
+      "cv_recall": 0.9235294117647059,
+      "cv_f1": 0.9260063483938705,
+      "teste_recall": 0.9285714285714286,
+      "teste_precisao": 0.9069767441860465,
+      "teste_f1": 0.9176470588235294,
+      "teste_acuracia": 0.9385964912280702
+    }
+  }
+}
