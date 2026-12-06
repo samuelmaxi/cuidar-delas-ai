@@ -48,7 +48,6 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = ["integration: exige serviços externos (Postgres, Ollama, LLM)"]
-filterwarnings = ["ignore::DeprecationWarning"]
 
 [tool.ruff]
 line-length = 100
