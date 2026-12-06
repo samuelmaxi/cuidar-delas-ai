@@ -8,3 +8,5 @@ PDFs públicos do INCA e do Ministério da Saúde sobre câncer de mama e SOP, u
 - Ingerir no PGVector (idempotente, precisa de Postgres e Ollama com `bge-m3`): `uv run python -m cuidar_delas.rag.ingest`
 
 Para adicionar um documento: coloque o arquivo aqui e registre-o no catálogo com `tema` igual a `mama` ou `sop`.
+
+Atenção: a ingestão só adiciona. Para editar ou remover um arquivo (ou mudar seus metadados), apague a coleção (`obter_vectorstore(settings).delete_collection()`) e reingira.
