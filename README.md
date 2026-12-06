@@ -80,7 +80,7 @@ docker compose run --rm api python -m cuidar_delas.rag.ingest
 - O segundo comando indexa os PDFs de `knowledge/` no PGVector (uma vez; pode repetir sem problema).
 - API e documentação interativa: `http://localhost:8000/docs`. Auditoria: `GET http://localhost:8000/api/v1/auditoria`.
 - Troque `CUIDAR_PSEUDONIMO_CHAVE` no `.env` fora de ambiente de teste.
-- Para usar outro provedor de LLM, ajuste `CUIDAR_LLM_PROVIDER`, `CUIDAR_LLM_MODEL` e a chave correspondente no `.env`.
+- Para usar outro provedor de LLM, ajuste `CUIDAR_LLM_PROVIDER`, `CUIDAR_LLM_MODEL` e a chave correspondente no `.env`. O que o Compose baixa no Ollama é definido à parte por `CUIDAR_OLLAMA_PULL_MODEL` (padrão `qwen2.5:3b`): com provedor hospedado, deixe o padrão ou ponha o modelo Ollama que ainda quiser. O `bge-m3` é sempre baixado, porque o RAG precisa dele.
 - Para desligar: `docker compose down` (acrescente `-v` para apagar também banco e modelos).
 
 ## Como rodar sem Docker (uv)

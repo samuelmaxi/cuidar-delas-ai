@@ -7,17 +7,17 @@ ENV PYTHONUNBUFFERED=1 \
     PATH="/app/.venv/bin:$PATH"
 WORKDIR /app
 
+# Dependências primeiro: esta camada só é refeita se pyproject/uv.lock mudarem.
 COPY pyproject.toml uv.lock README.md ./
+RUN uv sync --frozen --no-dev --no-install-project
 COPY src ./src
 RUN uv sync --frozen --no-dev
 
-COPY models ./models
-COPY knowledge ./knowledge
-COPY data/sop ./data/sop
-COPY ui ./ui
-COPY .streamlit ./.streamlit
-
-RUN useradd --create-home app && mkdir logs && chown -R app:app /app
+RUN useradd --create-home app && mkdir logs && chown app:app logs
+COPY --chown=app:app models ./models
+COPY --chown=app:app knowledge ./knowledge
+COPY --chown=app:app ui ./ui
+COPY --chown=app:app .streamlit ./.streamlit
 USER app
 
 EXPOSE 8000 8501

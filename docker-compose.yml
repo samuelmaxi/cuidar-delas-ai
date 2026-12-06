@@ -11,7 +11,7 @@ services:
       - pgdata:/var/lib/postgresql/data
       - ./database/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U cuidar -d cuidar_delas"]
+      test: ["CMD-SHELL", "pg_isready -h localhost -U cuidar -d cuidar_delas"]
       interval: 5s
       timeout: 3s
       retries: 12
@@ -34,7 +34,8 @@ services:
     #           count: all
     #           capabilities: [gpu]
 
-  # One-shot: baixa os modelos (~3 GB na primeira vez; ficam no volume ollama_data).
+  # One-shot: baixa bge-m3 (sempre, o RAG precisa) e o modelo de chat CUIDAR_OLLAMA_PULL_MODEL
+  # (~3 GB na primeira vez; ficam no volume ollama_data).
   ollama-pull:
     image: ollama/ollama:latest
     depends_on:
@@ -43,7 +44,7 @@ services:
     environment:
       OLLAMA_HOST: http://ollama:11434
     entrypoint: ["/bin/sh", "-c"]
-    command: ["ollama pull bge-m3 && ollama pull ${CUIDAR_LLM_MODEL:-qwen2.5:3b}"]
+    command: ["ollama pull bge-m3 && ollama pull ${CUIDAR_OLLAMA_PULL_MODEL:-qwen2.5:3b}"]
     restart: "no"
 
   api:
@@ -73,7 +74,8 @@ services:
     ports:
       - "8501:8501"
     depends_on:
-      - api
+      api:
+        condition: service_healthy
 
 volumes:
   pgdata:
