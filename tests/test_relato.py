@@ -187,3 +187,9 @@ def test_transcrever_sdk_ausente(monkeypatch, tmp_path):
     audio.write_bytes(b"x")
     with pytest.raises(TranscricaoIndisponivel, match="uv sync --extra azure"):
         transcrever(audio, _cfg())
+
+
+@pytest.mark.parametrize("texto", ["Senti um nódulo", "tenho um caroço", "um calombo", "um carocinho"])
+def test_termo_sozinho_dispara_alta(texto):
+    achados = detectar_termos(texto, "mama")
+    assert "nódulo ou caroço na mama" in [t.nome for t in achados]
