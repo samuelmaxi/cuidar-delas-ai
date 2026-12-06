@@ -18,6 +18,16 @@ _PADROES_PRESCRICAO_DIRETA = (
     r"\bposologia",
     r"\b\d+\s*(mg|mcg|ui)\b.*\b(ao dia|por dia|de \d+ em \d+)",
 )
+AVISO_DIAGNOSTICO = (
+    "⚠ Trecho com linguagem diagnóstica foi sinalizado; o resultado é prioridade de "
+    "investigação, não diagnóstico."
+)
+
+_PADROES_DIAGNOSTICO = (
+    r"\bmalign\w*",
+    r"\bbenign\w*",
+    r"\b(tem|possui|confirma\w*)\s+(c[aâ]ncer|sop)\b",
+)
 
 
 def detectar_prescricao(texto: str) -> bool:
@@ -31,4 +41,7 @@ def aplicar_guardrails(texto: str) -> tuple[str, list[str]]:
     if detectar_prescricao(corpo):
         alertas.append("prescricao_detectada")
         corpo += f"\n\n{AVISO_PRESCRICAO}"
+    if any(re.search(p, corpo.lower()) for p in _PADROES_DIAGNOSTICO):
+        alertas.append("diagnostico_detectado")
+        corpo += f"\n\n{AVISO_DIAGNOSTICO}"
     return f"{corpo}\n\n{DISCLAIMER}", alertas

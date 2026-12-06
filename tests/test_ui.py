@@ -102,3 +102,14 @@ def test_resultado_nao_vaza_para_outro_fluxo(api):
     assert not at.exception
     assert RESPOSTA["rotulo"] not in {m.value for m in at.metric}
     assert RESPOSTA["explicacao"] not in textos(at)
+
+
+def test_cliente_timeout_tem_mensagem_propria(monkeypatch):
+    import httpx
+
+    def estoura(*a, **k):
+        raise httpx.ReadTimeout("lento")
+
+    monkeypatch.setattr(httpx, "request", estoura)
+    with pytest.raises(cli.ErroAPI, match="demorando mais que o esperado"):
+        cli.ClienteAPI("http://x").saude()

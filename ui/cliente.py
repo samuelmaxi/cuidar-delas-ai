@@ -28,6 +28,9 @@ class ClienteAPI:
     def _req(self, metodo: str, caminho: str, **kw):
         try:
             r = httpx.request(metodo, self.base_url + caminho, timeout=self.timeout, **kw)
+        except httpx.TimeoutException as exc:
+            raise ErroAPI("A análise está demorando mais que o esperado; "
+                          "confira a aba Auditoria em instantes.", None, None) from exc
         except httpx.HTTPError as exc:
             raise ErroAPI(f"Não foi possível conectar à API em {self.base_url}.") from exc
         if r.is_success:
