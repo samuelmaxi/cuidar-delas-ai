@@ -37,8 +37,8 @@ def montar_mensagens(
 ) -> list[BaseMessage]:
     linhas = [
         f"Fluxo: {fluxo}",
-        f"Resultado do modelo: {resultado.rotulo} (escore do modelo {resultado.probabilidade:.0%}; "
-        "não é probabilidade de doença)",
+        (f"Resultado do modelo: {resultado.rotulo} (escore do modelo {resultado.probabilidade:.0%}; "
+         "não é probabilidade de doença)"),
         "Fatores que mais pesaram (SHAP; contribuição positiva aumenta o escore, negativa diminui o escore):",
         *(f"- {f.label}: valor {f.valor:g}, contribuição {f.contribuicao:+.3f}"
           for f in resultado.fatores),
