@@ -24,10 +24,9 @@ from sklearn.model_selection import StratifiedKFold, cross_validate, train_test_
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-from cuidar_delas.ml.mama import FEATURES_MAMA, NOMES_ORIGINAIS
+from cuidar_delas.ml.mama import NOMES_ORIGINAIS
 
 MODELS = Path(__file__).resolve().parent.parent / "models"
-NOMES = [f.nome for f in FEATURES_MAMA]
 
 
 def carregar_dados() -> tuple[pd.DataFrame, pd.Series]:
@@ -74,7 +73,7 @@ def salvar(r: dict, models_dir: Path = MODELS) -> None:
     joblib.dump({"modelo": venc, "fundo_shap": fundo}, models_dir / "mama.joblib")
     (models_dir / "mama_metrics.json").write_text(json.dumps(
         {"vencedor": r["vencedor"], "metrica_central": "recall_maligno", "modelos": r["metricas"]},
-        indent=2))
+        indent=2) + "\n")
     for nome, m in r["modelos"].items():
         ConfusionMatrixDisplay.from_predictions(
             r["yte"], m.predict(r["Xte"]), display_labels=["baixa", "alta"], cmap="Blues")

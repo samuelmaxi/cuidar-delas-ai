@@ -2,6 +2,7 @@
 
 import math
 from dataclasses import dataclass
+from numbers import Real
 from pathlib import Path
 from typing import Literal, Protocol
 
@@ -91,9 +92,15 @@ class ClassificadorSklearn:
             v = entrada.get(f.nome)
             if v is None:
                 erros.append(f"{f.nome}: campo obrigatório ausente")
-            elif isinstance(v, str) or not isinstance(v, (int, float)) or not math.isfinite(v):
+            elif not isinstance(v, Real) or (isinstance(v, bool) and f.tipo != "bool"):
                 erros.append(f"{f.nome}: valor não numérico ({v!r})")
-            elif not f.minimo <= v <= f.maximo:
+            elif not math.isfinite(v):
+                erros.append(f"{f.nome}: valor não finito ({v!r})")
+            elif f.tipo == "bool" and v not in (0, 1):
+                erros.append(f"{f.nome}: esperado verdadeiro/falso (0 ou 1), recebido {v!r}")
+            elif f.tipo == "int" and v != int(v):
+                erros.append(f"{f.nome}: esperado número inteiro, recebido {v!r}")
+            elif f.tipo != "bool" and not f.minimo <= v <= f.maximo:
                 erros.append(f"{f.nome}: {v} fora da faixa [{f.minimo}, {f.maximo}]")
         return erros
 
