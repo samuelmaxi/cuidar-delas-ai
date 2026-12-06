@@ -24,7 +24,8 @@ def create_app() -> FastAPI:
 
     @app.exception_handler(RequestValidationError)
     async def entrada_invalida(request: Request, exc: RequestValidationError):
-        erros = jsonable_encoder(exc.errors())
+        # `input` traz o corpo inteiro (relato, identificador): não pode ir à auditoria nem à resposta.
+        erros = jsonable_encoder([{k: v for k, v in e.items() if k != "input"} for e in exc.errors()])
         analise_id = str(uuid.uuid4())
         # Respeita dependency_overrides (testes) como o Depends faria.
         obter = app.dependency_overrides.get(obter_dependencias, obter_dependencias)

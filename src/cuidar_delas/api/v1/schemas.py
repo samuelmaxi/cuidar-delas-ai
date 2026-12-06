@@ -19,8 +19,8 @@ def modelo_requisicao(nome: str, dados: type[BaseModel]) -> type[BaseModel]:
 
 
 class RequisicaoBase(BaseModel):
-    relato: str | None = None
-    identificador: str | None = None
+    relato: str | None = Field(None, max_length=5000)
+    identificador: str | None = Field(None, max_length=100)
 
 
 class RespostaAnalise(BaseModel):
