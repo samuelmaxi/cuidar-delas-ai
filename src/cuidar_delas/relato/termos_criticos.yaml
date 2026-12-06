@@ -1,60 +1,210 @@
 # Termos críticos do relato da paciente. Versionado: mudar a lista muda os alertas,
 # então toda alteração sobe `version`. Comparação ignora caixa e acentos; sinônimos
 # casam como palavras inteiras, direto no texto livre.
+#
+# LIMITE CONHECIDO: não há tratamento de negação. "Não tenho nódulo na mama" ainda
+# sinaliza o termo; o `trecho` é exibido à profissional, que decide.
 version: 1.0.0
 
 terms:
   - name: nódulo ou caroço na mama
-    synonyms: [nódulo na mama, nódulo no seio, caroço na mama, caroço no seio, nódulo endurecido, caroço endurecido, bolinha na mama]
+    synonyms:
+      - nódulo na mama
+      - nódulo no seio
+      - nódulo no peito
+      - nódulo na minha mama
+      - nódulo no meu seio
+      - nódulo no meu peito
+      - caroço na mama
+      - caroço no seio
+      - caroço no peito
+      - caroço na minha mama
+      - caroço no meu seio
+      - caroço no meu peito
+      - carocinho na mama
+      - carocinho no seio
+      - carocinho no peito
+      - carocinho na minha mama
+      - carocinho no meu seio
+      - carocinho no meu peito
+      - bolinha na mama
+      - bolinha no seio
+      - bolinha no peito
+      - bolinha na minha mama
+      - bolinha no meu seio
+      - bolinha no meu peito
+      - calombo na mama
+      - calombo no seio
+      - calombo no peito
+      - calombo na minha mama
+      - calombo no meu seio
+      - calombo no meu peito
+      - nódulo duro na mama
+      - caroço duro na mama
+      - nódulo duro no seio
+      - caroço duro no seio
+      - nódulo endurecido
+      - caroço endurecido
     severity: alta
     fluxos: [mama]
 
   - name: secreção mamilar com sangue
-    synonyms: [secreção com sangue, sangue no mamilo, sangramento no mamilo, sai sangue do peito, líquido com sangue no mamilo]
+    synonyms:
+      - secreção com sangue
+      - secreção sanguinolenta
+      - sangue no mamilo
+      - sangue no bico do peito
+      - sangramento no mamilo
+      - sangue saindo do mamilo
+      - sai sangue do mamilo
+      - sai sangue do peito
+      - sai sangue do seio
+      - líquido com sangue no mamilo
+      - mamilo sangrando
     severity: alta
     fluxos: [mama]
 
   - name: retração do mamilo
-    synonyms: [retração do mamilo, mamilo para dentro, mamilo afundado, mamilo retraído, bico do peito para dentro]
+    synonyms:
+      - retração do mamilo
+      - mamilo para dentro
+      - mamilo pra dentro
+      - mamilo invertido
+      - mamilo afundado
+      - mamilo retraído
+      - mamilo virado para dentro
+      - bico do peito para dentro
+      - bico do peito pra dentro
+      - bico do peito afundado
+      - bico do seio para dentro
     severity: alta
     fluxos: [mama]
 
   - name: pele em casca de laranja
-    synonyms: [casca de laranja, pele em casca de laranja, pele da mama enrugada, pele da mama esburacada, pele do seio com furinhos]
+    synonyms:
+      - casca de laranja
+      - pele de laranja
+      - pele da mama enrugada
+      - pele da mama esburacada
+      - pele do seio enrugada
+      - pele do seio com furinhos
+      - pele do peito enrugada
     severity: alta
     fluxos: [mama]
 
   - name: nódulo na axila
-    synonyms: [nódulo na axila, caroço na axila, ínguas na axila, íngua na axila, bolinha na axila]
+    synonyms:
+      - nódulo na axila
+      - nódulo no sovaco
+      - nódulo debaixo do braço
+      - nódulo embaixo do braço
+      - caroço na axila
+      - caroço no sovaco
+      - caroço debaixo do braço
+      - caroço embaixo do braço
+      - bolinha na axila
+      - bolinha no sovaco
+      - bolinha debaixo do braço
+      - bolinha embaixo do braço
+      - íngua na axila
+      - íngua no sovaco
+      - íngua debaixo do braço
+      - íngua embaixo do braço
+      - ínguas na axila
+      - ínguas no sovaco
+      - ínguas debaixo do braço
+      - ínguas embaixo do braço
     severity: media
     fluxos: [mama]
 
   - name: dor na mama
-    synonyms: [dor na mama, dor no seio, dor no peito esquerdo, mama dolorida, seio dolorido]
+    synonyms:
+      - dor na mama
+      - dor no seio
+      - dor na minha mama
+      - dor no meu seio
+      - dor nas mamas
+      - dor nos seios
+      - mama dolorida
+      - seio dolorido
+      - mama doendo
+      - seio doendo
+      - minha mama dói
+      - meu seio dói
     severity: baixa
     fluxos: [mama]
 
   - name: ausência de menstruação há meses
-    synonyms: [menstruação atrasada há meses, não menstruo há meses, sem menstruar há meses, menstruação sumiu, parou de menstruar]
+    synonyms:
+      - menstruação atrasada há meses
+      - não menstruo há meses
+      - não menstrua há meses
+      - sem menstruar há meses
+      - sem menstruação há meses
+      - parou de menstruar há meses
+      - parei de menstruar há meses
+      - menstruação sumiu há meses
+      - não vem menstruação há meses
+      - meses sem menstruar
+      - meses sem menstruação
     severity: media
     fluxos: [sop]
 
   - name: ciclos muito irregulares
-    synonyms: [ciclo muito irregular, ciclos muito irregulares, menstruação irregular, menstruação desregulada, ciclo desregulado]
+    synonyms:
+      - ciclo muito irregular
+      - ciclo é muito irregular
+      - menstruação é muito irregular
+      - ciclo está muito irregular
+      - menstruação está muito irregular
+      - ciclos muito irregulares
+      - ciclo menstrual muito irregular
+      - menstruação muito irregular
+      - menstruações muito irregulares
+      - ciclo muito desregulado
+      - menstruação muito desregulada
     severity: media
     fluxos: [sop]
 
   - name: pelos em excesso
-    synonyms: [pelos em excesso, muito pelo no rosto, pelos no queixo, pelos no rosto, cresce muito pelo]
+    synonyms:
+      - pelos em excesso
+      - excesso de pelos
+      - pelos demais
+      - muito pelo no rosto
+      - muito pelo no queixo
+      - pelos no queixo
+      - pelo no queixo
+      - pelos grossos no queixo
+      - pelos no rosto
+      - cresce muito pelo
+      - crescendo muito pelo
     severity: baixa
     fluxos: [sop]
 
   - name: acne persistente
-    synonyms: [acne persistente, espinhas que não passam, acne que não passa, muita espinha, espinhas constantes]
+    synonyms:
+      - acne persistente
+      - acne que não passa
+      - acne constante
+      - muita acne
+      - espinhas que não passam
+      - espinha que não passa
+      - espinhas constantes
+      - muita espinha
+      - espinhas o tempo todo
     severity: baixa
     fluxos: [sop]
 
   - name: dificuldade para engravidar
-    synonyms: [dificuldade para engravidar, não consigo engravidar, tentando engravidar há meses, dificuldade de engravidar]
+    synonyms:
+      - dificuldade para engravidar
+      - dificuldade de engravidar
+      - dificuldade em engravidar
+      - não consigo engravidar
+      - não estou conseguindo engravidar
+      - tentando engravidar há meses
+      - tentando engravidar há anos
+      - tentando engravidar há muito tempo
     severity: media
     fluxos: [sop]

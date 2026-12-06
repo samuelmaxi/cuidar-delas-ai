@@ -9,6 +9,8 @@ import hmac
 
 
 def pseudonimizar(identificador: str | None, chave: str) -> str | None:
+    if not chave:
+        raise ValueError("chave de pseudonimização vazia")
     valor = (identificador or "").strip()
     if not valor:
         return None

@@ -1,4 +1,8 @@
-"""Detecção de termos críticos no relato (texto livre), sem Azure."""
+"""Detecção de termos críticos no relato (texto livre), sem Azure.
+
+Limite conhecido: sem tratamento de negação. "Não tenho nódulo na mama" ainda
+sinaliza o termo; o `trecho` vai para a profissional, que decide.
+"""
 
 import re
 from dataclasses import dataclass
