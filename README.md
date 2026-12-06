@@ -97,7 +97,7 @@ uv run uvicorn cuidar_delas.api.main:app --port 8000
 uv run streamlit run ui/app.py --server.port 8501   # em outro terminal
 ```
 
-Transcrição de áudio é opcional e usa o Azure Speech: `uv sync --extra azure` e preencher `CUIDAR_AZURE_SPEECH_KEY` e `CUIDAR_AZURE_SPEECH_REGION`. Sem isso, o relato por texto funciona normalmente.
+Transcrição de áudio (somente WAV) é opcional e usa o Azure Speech (já incluído na imagem Docker): `uv sync --extra azure` e preencher `CUIDAR_AZURE_SPEECH_KEY` e `CUIDAR_AZURE_SPEECH_REGION`. Sem isso, o relato por texto funciona normalmente.
 
 Testes e lint: `uv run pytest -m "not integration"` e `uv run ruff check .` (os testes marcados `integration` exigem Postgres e Ollama).
 
@@ -140,6 +140,7 @@ A demonstração roda com LLM local, que é lento. Para gravar o vídeo sem espe
 
 - **Código:** ainda não há licença definida; decisão pendente do grupo.
 - **Dataset de SOP:** CC BY-NC-SA 4.0 (uso não comercial), detalhes em [`data/sop/README.md`](data/sop/README.md).
+- **Atribuição e uso:** `data/sop/pcos.csv` permanece sob CC BY-NC-SA 4.0 (atribuição, uso não comercial, compartilha igual) e os PDFs do INCA também são CC BY-NC-SA 4.0.
 - **Base de conhecimento (PDFs do INCA e do Ministério da Saúde):** publicações oficiais de acesso público, com a licença declarada de cada uma em [`knowledge/FONTES.md`](knowledge/FONTES.md).
 - **Breast Cancer Wisconsin:** distribuído com o scikit-learn, sem arquivo próprio no repositório.
 
@@ -149,5 +150,6 @@ A demonstração roda com LLM local, que é lento. Para gravar o vídeo sem espe
 - A detecção de termos críticos **não trata negação**: "nega dor" e "refere dor" acendem o mesmo termo.
 - O LLM local (Ollama) é lento em máquina sem GPU, e modelos pequenos explicam pior que os hospedados. O timeout padrão é de 120 s.
 - O RAG cobre apenas documentos públicos em português sobre rastreamento de mama e SOP; perguntas fora desse escopo ficam sem fontes.
-- A transcrição de áudio depende do Azure Speech e é opcional.
+- A transcrição de áudio (WAV) depende do Azure Speech e é opcional.
+- O relato é guardado em texto bruto na auditoria e exposto pelo endpoint de auditoria sem autenticação; na demonstração usar apenas dados sintéticos; em produção seriam necessários autenticação e mascaramento (LGPD).
 - Modelos treinados em datasets públicos pequenos não foram validados clinicamente e não generalizam para a população real.

@@ -8,10 +8,10 @@ Tech Challenge Fase 5 (Hackathon IADT, POSTECH). Ferramenta de apoio à decisão
 
 Profissionais de saúde da mulher precisam priorizar casos com pouco tempo e informação dispersa em exames, relatos e protocolos. O projeto ajuda em dois cenários:
 
-- **Mama:** a partir de medidas de exame, indica a **prioridade de investigação** (alta ou baixa) e a probabilidade do modelo. A ferramenta nunca escreve "maligno" nem "benigno".
+- **Mama:** a partir de medidas de exame, indica a **prioridade de investigação** (alta ou baixa) e o escore do modelo. A ferramenta nunca escreve "maligno" nem "benigno".
 - **SOP:** indica se os **achados são compatíveis com SOP** (sim ou não), sempre com a ressalva "requer avaliação médica".
 
-Em cada análise a profissional recebe: o resultado do modelo, os fatores que mais pesaram (SHAP), os termos críticos encontrados no relato da paciente (texto ou áudio, opcional), uma explicação em linguagem natural com fontes citadas de protocolos públicos (INCA e Ministério da Saúde) e o aviso de apoio à decisão. Tudo fica registrado em auditoria.
+Em cada análise a profissional recebe: o resultado do modelo, os fatores que mais pesaram (SHAP), os termos críticos encontrados no relato da paciente (texto ou áudio WAV via Azure, opcional), uma explicação em linguagem natural com fontes citadas de protocolos públicos (INCA e Ministério da Saúde) e o aviso de apoio à decisão. Tudo fica registrado em auditoria.
 
 ### Continuidade das fases
 
@@ -22,7 +22,7 @@ O projeto reaproveita o que cada fase entregou, reescrito para este cenário (ne
 | 1 | Métricas além da acurácia e a discussão de falso negativo contra falso positivo (notebooks e `*_metrics.json`) |
 | 2 | Variáveis clínicas com faixa e tipo, modelo de SOP com SHAP, carga de modelos em joblib, API FastAPI por versão, fábrica de provedores de LLM, logs estruturados, métricas Prometheus, CI |
 | 3 | Grafo LangGraph, RAG com PGVector e embeddings `bge-m3`, loaders de PDF com fonte e página, bloqueio de prescrição direta, tabela `log_auditoria`, Docker Compose |
-| 4 | Normalização de texto sem acento, termos críticos em YAML versionado, pseudonimização do identificador, transcrição de áudio (Azure Speech, opcional) |
+| 4 | Normalização de texto sem acento, termos críticos em YAML versionado, pseudonimização do identificador, transcrição de áudio WAV via Azure (opcional) |
 | 5 | Os dois fluxos de ponta a ponta no mesmo grafo, interface Streamlit, saída em linguagem de apoio, base de conhecimento em português, execução com um comando |
 
 O mapeamento arquivo a arquivo está em `docs/continuidade-fases.md`.
@@ -69,7 +69,7 @@ Dois modelos por fluxo: **Regressão Logística** (`max_iter=1000`, com escala) 
 | Regressão Logística | 0,823 | 0,836 | 0,861 | 0,861 | 0,861 | 0,908 |
 | **Random Forest (vencedor)** | **0,837** | 0,846 | 0,833 | 0,882 | 0,857 | 0,908 |
 
-A diferença entre os modelos é pequena. Na SOP a regressão logística tem recall de teste maior (0,861 contra 0,833), mas o critério de escolha foi a validação cruzada, que usa mais dados e é menos sensível ao acaso de um único conjunto de teste. O conjunto de teste é pequeno (cerca de 114 casos na mama e 109 na SOP); a partir dos recalls, isso equivale a 3 falsos negativos em cerca de 42 positivos na mama (nos dois modelos) e a 5 (regressão logística) ou 6 (Random Forest) falsos negativos em cerca de 36 positivos na SOP. Uma diferença de um ou dois casos muda o recall em vários pontos percentuais, então as comparações não são conclusivas.
+A diferença entre os modelos é pequena. Na SOP a regressão logística tem recall de teste maior (0,861 contra 0,833), mas o critério de escolha foi a validação cruzada, que usa mais dados e é menos sensível ao acaso de um único conjunto de teste. O conjunto de teste é pequeno (114 casos na mama e 109 na SOP); a partir dos recalls, isso equivale a 3 falsos negativos em 42 positivos na mama (nos dois modelos) e a 5 (regressão logística) ou 6 (Random Forest) falsos negativos em 36 positivos na SOP. Uma diferença de um ou dois casos muda o recall em vários pontos percentuais, então as comparações não são conclusivas.
 
 ![Matriz de confusão do Random Forest, mama](figuras/mama_confusao_random_forest.png){ width=48% }
 ![Matriz de confusão do Random Forest, SOP](figuras/sop_confusao_random_forest.png){ width=48% }
@@ -142,6 +142,7 @@ O identificador da paciente nunca é gravado em claro: é transformado em um pse
 - **RAG não foi exercitado de ponta a ponta com `bge-m3`.** Nessa mesma verificação, os modelos de embeddings não estavam baixados, então a recuperação com PGVector e `bge-m3` foi coberta por testes automatizados (com embeddings falsos e armazenamento em memória), mas não por uma análise real completa. Isso deve ser conferido antes da demonstração.
 - **RAG restrito a 5 PDFs públicos em português.** O que não estiver neles não é citado; os PDFs são antigos em parte (2006, 2015) e podem divergir de diretrizes mais novas. A busca é só por similaridade, sem reranqueamento.
 - **Termos críticos sem negação.** "Não tenho nódulo na mama" ainda sinaliza o termo; o trecho é exibido à profissional, que decide.
+- **Privacidade (LGPD).** O relato é guardado em texto bruto na auditoria e exposto pelo endpoint de auditoria sem autenticação; na demonstração usar apenas dados sintéticos; em produção seriam necessários autenticação e mascaramento (LGPD).
 - **LLM pode errar.** O prompt e os guardrails reduzem o risco, mas não o eliminam: o texto gerado pode ter imprecisões, e as expressões regulares do guardrail não pegam toda forma de prescrição.
 
 ## Próximos passos
