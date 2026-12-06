@@ -36,6 +36,9 @@ dependencies = [
     "uvicorn[standard]>=0.55.0",
 ]
 
+[project.optional-dependencies]
+azure = ["azure-cognitiveservices-speech>=1.40.0"]
+
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]
 build-backend = "uv_build"

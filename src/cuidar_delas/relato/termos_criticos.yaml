@@ -1,0 +1,60 @@
+# Termos críticos do relato da paciente. Versionado: mudar a lista muda os alertas,
+# então toda alteração sobe `version`. Comparação ignora caixa e acentos; sinônimos
+# casam como palavras inteiras, direto no texto livre.
+version: 1.0.0
+
+terms:
+  - name: nódulo ou caroço na mama
+    synonyms: [nódulo na mama, nódulo no seio, caroço na mama, caroço no seio, nódulo endurecido, caroço endurecido, bolinha na mama]
+    severity: alta
+    fluxos: [mama]
+
+  - name: secreção mamilar com sangue
+    synonyms: [secreção com sangue, sangue no mamilo, sangramento no mamilo, sai sangue do peito, líquido com sangue no mamilo]
+    severity: alta
+    fluxos: [mama]
+
+  - name: retração do mamilo
+    synonyms: [retração do mamilo, mamilo para dentro, mamilo afundado, mamilo retraído, bico do peito para dentro]
+    severity: alta
+    fluxos: [mama]
+
+  - name: pele em casca de laranja
+    synonyms: [casca de laranja, pele em casca de laranja, pele da mama enrugada, pele da mama esburacada, pele do seio com furinhos]
+    severity: alta
+    fluxos: [mama]
+
+  - name: nódulo na axila
+    synonyms: [nódulo na axila, caroço na axila, ínguas na axila, íngua na axila, bolinha na axila]
+    severity: media
+    fluxos: [mama]
+
+  - name: dor na mama
+    synonyms: [dor na mama, dor no seio, dor no peito esquerdo, mama dolorida, seio dolorido]
+    severity: baixa
+    fluxos: [mama]
+
+  - name: ausência de menstruação há meses
+    synonyms: [menstruação atrasada há meses, não menstruo há meses, sem menstruar há meses, menstruação sumiu, parou de menstruar]
+    severity: media
+    fluxos: [sop]
+
+  - name: ciclos muito irregulares
+    synonyms: [ciclo muito irregular, ciclos muito irregulares, menstruação irregular, menstruação desregulada, ciclo desregulado]
+    severity: media
+    fluxos: [sop]
+
+  - name: pelos em excesso
+    synonyms: [pelos em excesso, muito pelo no rosto, pelos no queixo, pelos no rosto, cresce muito pelo]
+    severity: baixa
+    fluxos: [sop]
+
+  - name: acne persistente
+    synonyms: [acne persistente, espinhas que não passam, acne que não passa, muita espinha, espinhas constantes]
+    severity: baixa
+    fluxos: [sop]
+
+  - name: dificuldade para engravidar
+    synonyms: [dificuldade para engravidar, não consigo engravidar, tentando engravidar há meses, dificuldade de engravidar]
+    severity: media
+    fluxos: [sop]
