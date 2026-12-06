@@ -1,0 +1,10 @@
+# Base de conhecimento (RAG)
+
+PDFs públicos do INCA e do Ministério da Saúde sobre câncer de mama e SOP, usados para o LLM citar fontes.
+
+- `metadados_fontes.json`: catálogo `{arquivo: {titulo, autor, instituicao, ano, tema, url, licenca}}`. Arquivo sem `tema` é ignorado na ingestão.
+- `FONTES.md`: origem e licença de cada documento.
+- Baixar os PDFs (valida `%PDF`): `uv run python scripts/baixar_conhecimento.py [--forcar]`
+- Ingerir no PGVector (idempotente, precisa de Postgres e Ollama com `bge-m3`): `uv run python -m cuidar_delas.rag.ingest`
+
+Para adicionar um documento: coloque o arquivo aqui e registre-o no catálogo com `tema` igual a `mama` ou `sop`.

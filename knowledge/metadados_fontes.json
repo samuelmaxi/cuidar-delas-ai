@@ -1,0 +1,50 @@
+{
+  "versao": 1,
+  "fontes": {
+    "parametros_rastreamento_mama_inca_2021.pdf": {
+      "titulo": "Parâmetros técnicos para o rastreamento do câncer de mama",
+      "autor": "Instituto Nacional de Câncer (INCA)",
+      "instituicao": "Instituto Nacional de Câncer (INCA)",
+      "ano": 2021,
+      "tema": "mama",
+      "url": "https://ninho.inca.gov.br/jspui/bitstream/123456789/2651/1/ParametrosTecRastreamentoMama.pdf",
+      "licenca": "Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional; reprodução parcial ou total permitida citando a fonte, sem fim comercial (declarado no próprio documento)."
+    },
+    "diretrizes_deteccao_precoce_mama_inca_2015.pdf": {
+      "titulo": "Diretrizes para a detecção precoce do câncer de mama no Brasil",
+      "autor": "Instituto Nacional de Câncer (INCA)",
+      "instituicao": "Instituto Nacional de Câncer (INCA)",
+      "ano": 2015,
+      "tema": "mama",
+      "url": "https://bvsms.saude.gov.br/bvs/publicacoes/diretrizes_deteccao_precoce_cancer_mama_brasil.pdf",
+      "licenca": "Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional; reprodução parcial ou total permitida citando a fonte, sem fim comercial (declarado no próprio documento)."
+    },
+    "controle_canceres_colo_utero_mama_ms_2006.pdf": {
+      "titulo": "Controle dos cânceres do colo do útero e da mama (Cadernos de Atenção Básica, 13)",
+      "autor": "Ministério da Saúde",
+      "instituicao": "Ministério da Saúde",
+      "ano": 2006,
+      "tema": "mama",
+      "url": "https://bvsms.saude.gov.br/bvs/publicacoes/controle_canceres_colo_utero_mama.pdf",
+      "licenca": "Reprodução parcial ou total permitida desde que citada a fonte e sem venda ou fim comercial (declarado no próprio documento)."
+    },
+    "pcdt_sop_2019.pdf": {
+      "titulo": "Protocolo Clínico e Diretrizes Terapêuticas da Síndrome de Ovários Policísticos",
+      "autor": "Ministério da Saúde / Conitec",
+      "instituicao": "Ministério da Saúde (Conitec)",
+      "ano": 2019,
+      "tema": "sop",
+      "url": "https://www.gov.br/conitec/pt-br/midias/protocolos/pcdt-sindrome-dos-ovrios-policsticos.pdf/@@display-file/file",
+      "licenca": "Publicação oficial do Ministério da Saúde (Portaria Conjunta SCTIE/SAES/MS nº 6/2019), de acesso público; reprodução com citação da fonte, sem fim comercial."
+    },
+    "pcdt_sop_resumido_2019.pdf": {
+      "titulo": "PCDT resumido: Síndrome de Ovários Policísticos",
+      "autor": "Ministério da Saúde / Conitec",
+      "instituicao": "Ministério da Saúde (Conitec)",
+      "ano": 2019,
+      "tema": "sop",
+      "url": "https://www.gov.br/conitec/pt-br/midias/protocolos/resumidos/pcdt_resumido_sndrome-de-ovrios-policsticos.pdf/@@display-file/file",
+      "licenca": "Publicação oficial do Ministério da Saúde (Conitec), de acesso público; reprodução com citação da fonte, sem fim comercial."
+    }
+  }
+}
