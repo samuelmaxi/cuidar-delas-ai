@@ -13,7 +13,7 @@ AVISO_PRESCRICAO = (
 
 _PADROES_PRESCRICAO_DIRETA = (
     r"\bprescrev\w*",
-    r"\btomar\s+\d+\s*(mg|g|mcg|ui)",
+    r"\btomar\s+\d+\s*(mg|g|mcg|ui)\b",
     r"\bdose\s+(recomendada\s+de\s+\d+|de\s+\d+\s*(mg|g|mcg|ui))",
     r"\bposologia",
     r"\b\d+\s*(mg|mcg|ui)\b.*\b(ao dia|por dia|de \d+ em \d+)",

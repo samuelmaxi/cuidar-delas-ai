@@ -43,11 +43,13 @@ def _criar_um(provedor: str, modelo: str, settings: Settings) -> BaseChatModel:
             f"O provedor de LLM '{provedor}' está configurado, mas a credencial não foi "
             f"informada. Defina a variável de ambiente '{var}' no seu arquivo .env."
         )
-    extra = {"base_url": settings.ollama_base_url} if provedor == "ollama" else {}
-    return init_chat_model(
-        modelo, model_provider=_PROVEDOR_LC[provedor],
-        timeout=settings.llm_timeout, temperature=0.2, **extra,
-    )
+    # ChatOllama ignora `timeout`; o limite vai para o cliente httpx.
+    if provedor == "ollama":
+        extra = {"base_url": settings.ollama_base_url,
+                 "client_kwargs": {"timeout": settings.llm_timeout}}
+    else:
+        extra = {"timeout": settings.llm_timeout}
+    return init_chat_model(modelo, model_provider=_PROVEDOR_LC[provedor], temperature=0.2, **extra)
 
 
 def criar_llm(settings: Settings) -> BaseChatModel:

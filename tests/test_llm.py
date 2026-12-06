@@ -36,3 +36,13 @@ def test_fallback_com_chave(monkeypatch):
 def test_ollama_e_descricao():
     s = Settings()
     assert criar_llm(s) is not None and descricao_llm(s) == "ollama/qwen2.5:3b"
+
+
+def test_ollama_timeout_no_cliente():
+    assert criar_llm(Settings(_env_file=None)).client_kwargs["timeout"] == 120
+
+
+def test_prompt_regra_nao_e_probabilidade_de_doenca_e_relato_delimitado(resultado_mama):
+    sys, user = montar_mensagens("mama", resultado_mama, [], "texto", [])
+    assert "não uma probabilidade de doença" in sys.content
+    assert "<<<RELATO\ntexto\nRELATO>>>" in user.content

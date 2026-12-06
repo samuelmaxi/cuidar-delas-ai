@@ -18,3 +18,7 @@ def test_texto_limpo_so_ganha_disclaimer():
 def test_disclaimer_idempotente():
     texto, _ = aplicar_guardrails("Os fatores indicam investigação.")
     assert aplicar_guardrails(texto)[0].count(DISCLAIMER) == 1
+
+
+def test_garrafas_nao_sinaliza():
+    assert not detectar_prescricao("Pode tomar 3 garrafas de água")
