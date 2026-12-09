@@ -54,3 +54,16 @@ def test_prompt_usa_escore_e_neutraliza_fence(resultado_mama):
     assert "aumenta a probabilidade" not in user.content
     assert user.content.count("RELATO>>>") == 1 and "nunca" in sys.content
     assert '"maligno"' in sys.content
+
+
+def test_prompt_cita_so_o_fluxo_da_analise(resultado_mama):
+    sop, _ = montar_mensagens("sop", resultado_mama, [], None, [])
+    mama, _ = montar_mensagens("mama", resultado_mama, [], None, [])
+    assert "compatibilidade dos achados com SOP" in sop.content
+    assert "prioridade de investigação" not in sop.content
+    assert "prioridade de investigação de mama" in mama.content and "compatibilidade" not in mama.content
+
+
+def test_prompt_proibe_sugerir_tratamento(resultado_mama):
+    sys, _ = montar_mensagens("sop", resultado_mama, [], None, [])
+    assert "não cite medicamentos, classes de medicamentos" in sys.content

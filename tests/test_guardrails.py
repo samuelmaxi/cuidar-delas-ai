@@ -33,3 +33,30 @@ def test_linguagem_diagnostica_sinalizada():
 def test_texto_sem_diagnostico_nao_sinaliza_diagnostico():
     _, alertas = aplicar_guardrails("Prioridade de investigação alta; avaliar com exame.")
     assert "diagnostico_detectado" not in alertas
+
+
+def test_conduta_sem_dose_sinalizada():
+    # trecho real gerado pelo qwen2.5:3b numa análise de SOP (dez/2026)
+    texto, alertas = aplicar_guardrails(
+        "Pode ser considerável induzir sangramento de abstinência com progestágenos "
+        "como uma maneira de regular os ciclos menstruais.")
+    assert "prescricao_detectada" in alertas and "aparência de prescrição" in texto
+
+
+def test_medicamento_citado_sinalizado():
+    assert detectar_prescricao("Avaliar metformina para resistência insulínica.")
+    assert detectar_prescricao("Considerar anticoncepcional oral combinado.")
+
+
+def test_exame_hormonal_nao_sinaliza():
+    assert not detectar_prescricao("Dosar testosterona, progesterona e estrogênio; fazer ultrassom.")
+
+
+def test_escore_como_probabilidade_sinalizado():
+    _, alertas = aplicar_guardrails("O escore de 97% indica uma alta probabilidade de SOP.")
+    assert alertas == ["diagnostico_detectado"]
+
+
+def test_inducao_de_sangramento_sinalizada():
+    # segunda execução do mesmo caso: a conduta veio como substantivo
+    assert detectar_prescricao("Considerar a indução de sangramento de abstinência.")

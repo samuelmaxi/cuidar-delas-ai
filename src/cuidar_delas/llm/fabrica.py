@@ -45,7 +45,7 @@ def _criar_um(provedor: str, modelo: str, settings: Settings) -> BaseChatModel:
         )
     # ChatOllama ignora `timeout`; o limite vai para o cliente httpx.
     if provedor == "ollama":
-        extra = {"base_url": settings.ollama_base_url, "num_predict": 600,
+        extra = {"base_url": settings.ollama_base_url, "num_predict": 1200,
                  "client_kwargs": {"timeout": settings.llm_timeout}}
     else:
         extra = {"timeout": settings.llm_timeout}
