@@ -12,19 +12,19 @@ import cliente as cli
 APP = str(Path(__file__).parent.parent / "ui" / "app.py")
 FEATURES = {
     "features": [
-        {"nome": "a", "label": "Raio", "minimo": 0.0, "maximo": 30.0, "tipo": "float"},
+        {"nome": "a", "label": "IMC", "minimo": 0.0, "maximo": 30.0, "tipo": "float"},
         {"nome": "b", "label": "Idade", "minimo": 10, "maximo": 90, "tipo": "int"},
-        {"nome": "c", "label": "Tem nódulo", "minimo": 0, "maximo": 1, "tipo": "bool"},
+        {"nome": "c", "label": "Hipertensão", "minimo": 0, "maximo": 1, "tipo": "bool"},
     ],
     "exemplos": {"prioridade_alta": {"a": 17.9, "b": 50, "c": 1},
                  "prioridade_baixa": {"a": 5.0, "b": 30, "c": 0}},
 }
 RESPOSTA = {
-    "analise_id": "abc-123", "fluxo": "mama", "rotulo": "Prioridade alta de investigação",
+    "analise_id": "abc-123", "fluxo": "dmg", "rotulo": "Prioridade alta de triagem",
     "probabilidade": 0.91,
-    "fatores": [{"label": "Raio", "valor": 17.9, "contribuicao": 0.4},
+    "fatores": [{"label": "IMC", "valor": 17.9, "contribuicao": 0.4},
                 {"label": "Idade", "valor": 50, "contribuicao": -0.1}],
-    "termos": [{"nome": "sangramento", "severidade": "alta", "trecho": "sangramento recente"}],
+    "termos": [{"nome": "glicemia alterada", "severidade": "alta", "trecho": "glicemia alta"}],
     "explicacao": "Explicação de apoio para a profissional.",
     "fontes": [{"n": 1, "titulo": "Diretriz X", "ano": 2022, "pagina": 3,
                 "arquivo": "x.pdf", "trecho": "trecho citado"}],

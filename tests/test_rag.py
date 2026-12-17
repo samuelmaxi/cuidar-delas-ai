@@ -18,19 +18,19 @@ def _catalogo(pasta, fontes):
     )
 
 
-def _meta(tema="mama"):
-    return {"titulo": "Diretrizes X", "autor": "INCA", "instituicao": "INCA", "ano": 2023,
+def _meta(tema="dmg"):
+    return {"titulo": "Diretrizes X", "autor": "MS", "instituicao": "MS", "ano": 2023,
             "tema": tema, "url": "https://exemplo.gov.br/x.pdf", "licenca": "CC"}
 
 
 def test_loader_aplica_catalogo(tmp_path):
-    (tmp_path / "a.md").write_text("Nódulo palpável exige imagem.", encoding="utf-8")
+    (tmp_path / "a.md").write_text("Glicemia de jejum alterada exige TOTG.", encoding="utf-8")
     _catalogo(tmp_path, {"a.md": _meta()})
     docs = carregar_diretorio(tmp_path)
     assert len(docs) == 1
     m = docs[0].metadata
     assert (m["titulo"], m["ano"], m["tema"], m["arquivo"], m["pagina"]) == (
-        "Diretrizes X", 2023, "mama", "a.md", 1)
+        "Diretrizes X", 2023, "dmg", "a.md", 1)
 
 
 def test_arquivo_sem_tema_ignorado(tmp_path, caplog):
@@ -53,7 +53,7 @@ def test_pdf_sem_texto_ignorado(tmp_path):
 
 def test_ids_deterministicos():
     docs = [Document(page_content="palavra " * 400, metadata={"arquivo": "a.md", "pagina": 1,
-                                                           "tema": "mama"})]
+                                                           "tema": "dmg"})]
     ids = [d.id for d in dividir(docs)]
     assert len(ids) > 1 and len(set(ids)) == len(ids)
     assert ids == [d.id for d in dividir(docs)]
@@ -75,7 +75,7 @@ def test_buscar_falha_devolve_vazio():
         def similarity_search(self, *a, **k):
             raise ConnectionError()
 
-    assert buscar(Quebrado(), "x", "mama") == []
+    assert buscar(Quebrado(), "x", "dmg") == []
 
 
 def test_fonte_resumo_trunca_trecho(docs_fake):
@@ -101,9 +101,9 @@ def _pg_ok():
 def test_ingest_pgvector_idempotente(tmp_path):
     if not _pg_ok():
         pytest.skip("Postgres indisponível em localhost:5434")
-    (tmp_path / "a.md").write_text("Nódulo palpável exige imagem. " * 80, encoding="utf-8")
+    (tmp_path / "a.md").write_text("Glicemia de jejum alterada exige TOTG. " * 80, encoding="utf-8")
     (tmp_path / "b.md").write_text("SOP exige critérios de Rotterdam. " * 80, encoding="utf-8")
-    _catalogo(tmp_path, {"a.md": _meta("mama"), "b.md": _meta("sop")})
+    _catalogo(tmp_path, {"a.md": _meta("dmg"), "b.md": _meta("sop")})
     s = Settings(knowledge_dir=tmp_path, embedding_model="teste-integracao")
     emb = DeterministicFakeEmbedding(size=32)
     from cuidar_delas.rag.vectorstore import obter_vectorstore
@@ -113,10 +113,10 @@ def test_ingest_pgvector_idempotente(tmp_path):
         obter_vectorstore(s, emb)  # recria
         t1 = rodar_ingestao(s, embeddings=emb)
         t2 = rodar_ingestao(s, embeddings=emb)
-        assert t1 == t2 and t1["mama"] > 0 and t1["sop"] > 0
+        assert t1 == t2 and t1["dmg"] > 0 and t1["sop"] > 0
         vs = obter_vectorstore(s, emb)
         assert len(vs.get_by_ids([d.id for d in dividir(carregar_diretorio(tmp_path))])) == (
-            t1["mama"] + t1["sop"])
+            t1["dmg"] + t1["sop"])
         assert {d.metadata["tema"] for d in buscar(vs, "Rotterdam", "sop")} == {"sop"}
     finally:
         obter_vectorstore(s, emb).delete_collection()

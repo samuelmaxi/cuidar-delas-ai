@@ -12,10 +12,10 @@ DSN_MORTO = "postgresql://x:y@localhost:1/nada"
 
 def test_fallback_sem_banco(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
-    Auditoria(DSN_MORTO).registrar("id1", "analise_ok", "mama", None, {"a": 1, "b": "ção"})
+    Auditoria(DSN_MORTO).registrar("id1", "analise_ok", "dmg", None, {"a": 1, "b": "ção"})
     linha = json.loads((tmp_path / "logs/auditoria_fallback.jsonl").read_text().splitlines()[0])
     assert linha["acao"] == "analise_ok" and linha["detalhe"] == {"a": 1, "b": "ção"}
-    assert linha["analise_id"] == "id1" and linha["fluxo"] == "mama" and linha["criado_em"]
+    assert linha["analise_id"] == "id1" and linha["fluxo"] == "dmg" and linha["criado_em"]
 
 
 def test_acao_invalida(tmp_path, monkeypatch):

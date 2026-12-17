@@ -39,7 +39,7 @@ def obter_vectorstore(settings: Settings, embeddings: Embeddings | None = None) 
 
 
 def buscar(vs: VectorStore, consulta: str, fluxo: str, k: int = 4) -> list[Document]:
-    """Top-k chunks do tema `fluxo` ("mama"/"sop"); qualquer falha devolve []."""
+    """Top-k chunks do tema `fluxo` ("dmg"/"sop"); qualquer falha devolve []."""
     try:
         if isinstance(vs, InMemoryVectorStore):
             filtro = lambda d: d.metadata.get("tema") == fluxo

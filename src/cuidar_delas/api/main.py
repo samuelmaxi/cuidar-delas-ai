@@ -30,7 +30,7 @@ def create_app() -> FastAPI:
         # Respeita dependency_overrides (testes) como o Depends faria.
         obter = app.dependency_overrides.get(obter_dependencias, obter_dependencias)
         partes = request.url.path.split("/")
-        fluxo = partes[3] if len(partes) > 3 and partes[3] in ("mama", "sop") else None
+        fluxo = partes[3] if len(partes) > 3 and partes[3] in ("dmg", "sop") else None
         obter(request).auditoria.registrar(
             analise_id, "entrada_rejeitada", fluxo, None,
             {"path": request.url.path, "erros": erros})

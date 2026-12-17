@@ -17,23 +17,25 @@ _PADROES_PRESCRICAO_DIRETA = (
     r"\bdose\s+(recomendada\s+de\s+\d+|de\s+\d+\s*(mg|g|mcg|ui))",
     r"\bposologia",
     r"\b\d+\s*(mg|mcg|ui)\b.*\b(ao dia|por dia|de \d+ em \d+)",
-    # medicamentos/classes usados em mama e SOP; sem dose ainda são conduta medicamentosa
+    # medicamentos/classes usados em DMG e SOP; sem dose ainda são conduta medicamentosa
     (r"\b(progest[aá]genos?|anticoncepciona\w*|contraceptiv\w*|metformina|espironolactona"
-     r"|ciproterona|clomifeno|letrozol|tamoxifeno|anastrozol|inositol)\b"),
+     r"|ciproterona|clomifeno|letrozol|inositol|glibenclamida|insulinoterapia"
+     r"|hipoglicemiantes?|antidiab[eé]ticos?)\b"),
+    # "insulina" sozinha aparece em explicações ("resistência à insulina"); só a conduta é sinalizada
+    r"\b(iniciar|usar|aplicar|tomar|uso\s+de|inje[cç][aã]o\s+de)\s+(a\s+)?insulina\b",
     r"\bindu(zir|ção|cao)\s+(de\s+|do\s+|o\s+)?sangramento",
     r"\btratamento\s+medicamentoso",
 )
 AVISO_DIAGNOSTICO = (
     "⚠ Trecho com linguagem diagnóstica foi sinalizado; o resultado é um escore de apoio "
-    "(prioridade de investigação ou compatibilidade de achados), não diagnóstico nem "
+    "(prioridade de triagem ou compatibilidade de achados), não diagnóstico nem "
     "probabilidade de doença."
 )
 
+_DOENCAS = r"(diabetes(\s+gestacional)?|dmg|sop)"
 _PADROES_DIAGNOSTICO = (
-    r"\bmalign\w*",
-    r"\bbenign\w*",
-    r"\b(tem|possui|confirma\w*)\s+(c[aâ]ncer|sop)\b",
-    r"\b(probabilidade|chance)\s+(\w+\s+){0,2}de\s+(ter\s+)?(c[aâ]ncer|sop)\b",
+    rf"\b(tem|possui|confirma\w*)\s+{_DOENCAS}\b",
+    rf"\b(probabilidade|chance)\s+(\w+\s+){{0,2}}de\s+(ter\s+)?{_DOENCAS}\b",
 )
 
 

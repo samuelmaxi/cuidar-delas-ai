@@ -2,6 +2,8 @@
 
 Data: 2026-12-05 · Status: aguardando aprovação
 
+> **Atualização (2026-12-16):** documento histórico. O fluxo de mama descrito abaixo foi substituído pelo de diabetes gestacional (DMG); veja [`docs/modelo-dmg.md`](../../modelo-dmg.md) e o [README](../../../README.md) para o estado atual.
+
 ## Intenção
 
 Repositório novo (`quinta_fase_FINAL/cuidar-delas-ai`) para o Tech Challenge Fase 5 (Hackathon IADT) que

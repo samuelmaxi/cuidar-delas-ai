@@ -1,0 +1,37 @@
+{
+  "vencedor": "regressao_logistica",
+  "metrica_central": "recall_dmg",
+  "criterio_escolha": "score do notebook na validação cruzada: 0,40·recall + 0,25·ROC-AUC + 0,20·F1 + 0,15·precisão − 2·gap",
+  "scores_cv": {
+    "regressao_logistica": 0.5363028334865632,
+    "random_forest": 0.4950277969348651
+  },
+  "n_registros": 197221,
+  "prevalencia": 0.08288671084722216,
+  "modelos": {
+    "regressao_logistica": {
+      "cv_recall": 0.7494273510270669,
+      "cv_f1": 0.21691356503005071,
+      "cv_precisao": 0.12680911849739424,
+      "cv_roc_auc": 0.6983725888164596,
+      "cv_gap_overfitting": 0.0002326674544989027,
+      "teste_recall": 0.7488528602018966,
+      "teste_precisao": 0.12695778446219272,
+      "teste_f1": 0.21710788878541973,
+      "teste_acuracia": 0.5524147547217645,
+      "teste_roc_auc": 0.6976669809702309
+    },
+    "random_forest": {
+      "cv_recall": 0.6579003748077722,
+      "cv_f1": 0.23059751447148083,
+      "cv_precisao": 0.1398152092907382,
+      "cv_roc_auc": 0.6966686852690651,
+      "cv_gap_overfitting": 0.004695654296708485,
+      "teste_recall": 0.6644233710614867,
+      "teste_precisao": 0.1388658014193466,
+      "teste_f1": 0.22971972501322052,
+      "teste_acuracia": 0.6307263277982,
+      "teste_roc_auc": 0.6970214294440868
+    }
+  }
+}

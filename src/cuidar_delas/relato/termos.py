@@ -1,6 +1,6 @@
 """Detecção de termos críticos no relato (texto livre), sem Azure.
 
-Limite conhecido: sem tratamento de negação. "Não tenho nódulo na mama" ainda
+Limite conhecido: sem tratamento de negação. "Não tenho diabetes na família" ainda
 sinaliza o termo; o `trecho` vai para a profissional, que decide.
 """
 

@@ -1,32 +1,23 @@
 {
   "versao": 1,
   "fontes": {
-    "parametros_rastreamento_mama_inca_2021.pdf": {
-      "titulo": "Parâmetros técnicos para o rastreamento do câncer de mama",
-      "autor": "Instituto Nacional de Câncer (INCA)",
-      "instituicao": "Instituto Nacional de Câncer (INCA)",
-      "ano": 2021,
-      "tema": "mama",
-      "url": "https://ninho.inca.gov.br/jspui/bitstream/123456789/2651/1/ParametrosTecRastreamentoMama.pdf",
-      "licenca": "Licença Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional; \"É permitida a reprodução parcial ou total desta obra, desde que citada a fonte\" (declarado no próprio documento)."
-    },
-    "diretrizes_deteccao_precoce_mama_inca_2015.pdf": {
-      "titulo": "Diretrizes para a detecção precoce do câncer de mama no Brasil",
-      "autor": "Instituto Nacional de Câncer (INCA)",
-      "instituicao": "Instituto Nacional de Câncer (INCA)",
-      "ano": 2015,
-      "tema": "mama",
-      "url": "https://bvsms.saude.gov.br/bvs/publicacoes/diretrizes_deteccao_precoce_cancer_mama_brasil.pdf",
-      "licenca": "Licença Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional; \"É permitida a reprodução parcial ou total desta obra, desde que citada a fonte\" (declarado no próprio documento)."
-    },
-    "controle_canceres_colo_utero_mama_ms_2006.pdf": {
-      "titulo": "Controle dos cânceres do colo do útero e da mama (Cadernos de Atenção Básica, 13)",
+    "gestacao_alto_risco_manual_ms_2012.pdf": {
+      "titulo": "Gestação de alto risco: manual técnico (5ª edição)",
       "autor": "Ministério da Saúde",
       "instituicao": "Ministério da Saúde",
-      "ano": 2006,
-      "tema": "mama",
-      "url": "https://bvsms.saude.gov.br/bvs/publicacoes/controle_canceres_colo_utero_mama.pdf",
+      "ano": 2012,
+      "tema": "dmg",
+      "url": "https://bvsms.saude.gov.br/bvs/publicacoes/manual_tecnico_gestacao_alto_risco.pdf",
       "licenca": "\"É permitida a reprodução parcial ou total desta obra, desde que citada a fonte e que não seja para venda ou qualquer fim comercial\" (declarado no próprio documento)."
+    },
+    "protocolos_atencao_basica_saude_mulheres_ms_2016.pdf": {
+      "titulo": "Protocolos da Atenção Básica: Saúde das Mulheres",
+      "autor": "Ministério da Saúde / Instituto Sírio-Libanês de Ensino e Pesquisa",
+      "instituicao": "Ministério da Saúde",
+      "ano": 2016,
+      "tema": "dmg",
+      "url": "https://bvsms.saude.gov.br/bvs/publicacoes/protocolos_atencao_basica_saude_mulheres.pdf",
+      "licenca": "Licença Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional; \"É permitida a reprodução parcial ou total desta obra, desde que citada a fonte\" (declarado no próprio documento)."
     },
     "pcdt_sop_2019.pdf": {
       "titulo": "Protocolo Clínico e Diretrizes Terapêuticas da Síndrome de Ovários Policísticos",
