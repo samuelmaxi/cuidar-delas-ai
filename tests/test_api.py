@@ -55,7 +55,7 @@ def test_llm_indisponivel_e_200(client, deps_llm_quebrado):
     r = client.post("/api/v1/mama/analise", json={"dados": EXEMPLOS_MAMA["prioridade_alta"]})
     b = r.json()
     assert r.status_code == 200 and b["erro"] == "Serviço de linguagem indisponível"
-    assert "ollama fora do ar" not in r.text and b["aviso"] == DISCLAIMER
+    assert "groq fora do ar" not in r.text and b["aviso"] == DISCLAIMER
 
 
 def test_erro_de_no_e_500_sem_vazar(client, deps, monkeypatch):
@@ -118,7 +118,7 @@ def test_auditoria_lista(client, deps):
 
 def test_health(client):
     b = client.get("/health").json()
-    assert b["status"] == "ok" and b["transcricao"] is False and "ollama" in b["llm"]
+    assert b["status"] == "ok" and b["transcricao"] is False and b["llm"] == "groq/openai/gpt-oss-120b"
 
 
 def test_metrics_e_request_id(client):

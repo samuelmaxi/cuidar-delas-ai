@@ -63,35 +63,36 @@ graph TD;
 	classDef last fill:#bfb6fc
 ```
 
-Serviços do Docker Compose: `postgres` (pgvector), `ollama` (LLM e embeddings locais), `ollama-pull` (baixa os modelos uma vez), `api` (FastAPI, porta 8000) e `ui` (Streamlit, porta 8501).
+Serviços do Docker Compose: `postgres` (pgvector), `ollama` (embeddings locais do RAG), `ollama-pull` (baixa o `bge-m3` uma vez), `api` (FastAPI, porta 8000) e `ui` (Streamlit, porta 8501). A explicação em linguagem natural é gerada pelo **Groq**, um serviço externo chamado pelo nó `gerar_explicacao`.
 
 ## Como rodar (Docker)
 
-Requisitos: Docker com Compose. Não precisa de chave paga: o padrão é o Ollama local.
+Requisitos: Docker com Compose e uma chave do [Groq](https://console.groq.com/keys).
 
 ```bash
 cp .env.example .env
+# preencher GROQ_API_KEY no .env (sem ela a API não sobe)
 docker compose up -d
 docker compose run --rm api python -m cuidar_delas.rag.ingest
 # abrir http://localhost:8501
 ```
 
-- O **primeiro** `docker compose up -d` baixa cerca de 3 GB de modelos (`bge-m3` para embeddings e `qwen2.5:3b` para o texto). A API só sobe depois do download; acompanhe com `docker compose logs -f ollama-pull`. Nas próximas vezes os modelos já estão no volume `ollama_data`.
+- O **primeiro** `docker compose up -d` baixa o modelo de embeddings `bge-m3`. A API só sobe depois do download; acompanhe com `docker compose logs -f ollama-pull`. Nas próximas vezes o modelo já está no volume `ollama_data`.
 - O segundo comando indexa os PDFs de `knowledge/` no PGVector (uma vez; pode repetir sem problema).
 - API e documentação interativa: `http://localhost:8000/docs`. Auditoria: `GET http://localhost:8000/api/v1/auditoria`.
 - Troque `CUIDAR_PSEUDONIMO_CHAVE` no `.env` fora de ambiente de teste.
-- Para usar outro provedor de LLM, ajuste `CUIDAR_LLM_PROVIDER`, `CUIDAR_LLM_MODEL` e a chave correspondente no `.env`. O que o Compose baixa no Ollama é definido à parte por `CUIDAR_OLLAMA_PULL_MODEL` (padrão `qwen2.5:3b`): com provedor hospedado, deixe o padrão ou ponha o modelo Ollama que ainda quiser. O `bge-m3` é sempre baixado, porque o RAG precisa dele.
+- Para usar outro provedor de LLM, ajuste `CUIDAR_LLM_PROVIDER`, `CUIDAR_LLM_MODEL` e a chave correspondente no `.env`. Para voltar ao LLM local: `CUIDAR_LLM_PROVIDER=ollama`, `CUIDAR_LLM_MODEL=qwen2.5:3b`, `CUIDAR_LLM_TIMEOUT=120` e, com o Compose no ar, `docker compose exec ollama ollama pull qwen2.5:3b`. O `bge-m3` é sempre necessário, porque o Groq não oferece embeddings.
 - Para desligar: `docker compose down` (acrescente `-v` para apagar também banco e modelos).
 
 ## Como rodar sem Docker (uv)
 
-Precisa de [uv](https://docs.astral.sh/uv/), de um Postgres com a extensão pgvector e de um Ollama com os modelos.
+Precisa de [uv](https://docs.astral.sh/uv/), de um Postgres com a extensão pgvector e de um Ollama com o `bge-m3` e de uma chave do Groq.
 
 ```bash
 uv sync
 docker compose up -d postgres                 # ou um Postgres seu; o DSN fica em CUIDAR_PG_DSN
-ollama pull bge-m3 && ollama pull qwen2.5:3b
-cp .env.example .env
+ollama pull bge-m3
+cp .env.example .env                          # preencher GROQ_API_KEY
 uv run python -m cuidar_delas.rag.ingest
 uv run uvicorn cuidar_delas.api.main:app --port 8000
 uv run streamlit run ui/app.py --server.port 8501   # em outro terminal
@@ -99,7 +100,7 @@ uv run streamlit run ui/app.py --server.port 8501   # em outro terminal
 
 Transcrição de áudio (somente WAV) é opcional e usa o Azure Speech (já incluído na imagem Docker): `uv sync --extra azure` e preencher `CUIDAR_AZURE_SPEECH_KEY` e `CUIDAR_AZURE_SPEECH_REGION`. Sem isso, o relato por texto funciona normalmente.
 
-Testes e lint: `uv run pytest -m "not integration"` e `uv run ruff check .` (os testes marcados `integration` exigem Postgres e Ollama).
+Testes e lint: `uv run pytest -m "not integration"` e `uv run ruff check .` (os testes marcados `integration` exigem Postgres).
 
 Para refazer os modelos e os dados: `uv run python scripts/treinar_mama.py`, `uv run python scripts/baixar_sop.py`, `uv run python scripts/treinar_sop.py` e `uv run python scripts/baixar_conhecimento.py`.
 
@@ -125,7 +126,7 @@ Matrizes de confusão e importância global do SHAP: `models/figures/`.
 
 ## Vídeo de demonstração
 
-A demonstração roda com LLM local, que é lento. Para gravar o vídeo sem espera, use um provedor hospedado: por exemplo Groq (`CUIDAR_LLM_PROVIDER=groq`, `CUIDAR_LLM_MODEL=llama-3.3-70b-versatile`, `GROQ_API_KEY` no `.env`) ou OpenAI (`gpt-4o-mini`). O RAG continua usando o `bge-m3` local. Só a chave do provedor escolhido é necessária, e dados de exemplo são públicos ou sintéticos.
+A explicação vem do Groq (`openai/gpt-oss-120b`), então não é preciso esperar um LLM local. O RAG continua usando o `bge-m3` no Ollama. Use apenas dados públicos ou sintéticos.
 
 ## Documentação
 
@@ -148,7 +149,8 @@ A demonstração roda com LLM local, que é lento. Para gravar o vídeo sem espe
 
 - O modelo de mama é **provisório**: Random Forest no dataset Wisconsin, que é pequeno, tabular e de medidas já extraídas de imagens. Será substituído pelo modelo do Leo ([tutorial](docs/substituir-modelo-leo.md)).
 - A detecção de termos críticos **não trata negação**: "nega dor" e "refere dor" acendem o mesmo termo.
-- O LLM local (Ollama) é lento em máquina sem GPU, e modelos pequenos explicam pior que os hospedados. O timeout padrão é de 120 s.
+- A explicação depende de um serviço externo (Groq): sem internet, com o limite de uso atingido ou com o serviço fora do ar, a análise segue só com o resultado do modelo, o SHAP e as fontes.
+- O relato, as medidas que mais pesaram e os trechos de protocolo são enviados ao Groq. O identificador da paciente não é enviado, mas nomes ou documentos escritos no próprio relato seriam: use apenas dados sintéticos (LGPD).
 - O RAG cobre apenas documentos públicos em português sobre rastreamento de mama e SOP; perguntas fora desse escopo ficam sem fontes.
 - A transcrição de áudio (WAV) depende do Azure Speech e é opcional.
 - O relato é guardado em texto bruto na auditoria e exposto pelo endpoint de auditoria sem autenticação; na demonstração usar apenas dados sintéticos; em produção seriam necessários autenticação e mascaramento (LGPD).

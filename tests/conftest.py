@@ -51,7 +51,7 @@ class FakeAuditoria:
 
 class LLMQuebrado(FakeListChatModel):
     def _call(self, *args, **kwargs):
-        raise ConnectionError("ollama fora do ar")
+        raise ConnectionError("groq fora do ar")
 
 
 def _vectorstore():
@@ -76,7 +76,7 @@ def deps():
         vectorstore=_vectorstore(),
         llm=FakeListChatModel(responses=["Os fatores sugerem priorizar a investigação [1]."]),
         auditoria=FakeAuditoria(),
-        settings=Settings(pseudonimo_chave="chave-de-teste"),
+        settings=Settings(_env_file=None, pseudonimo_chave="chave-de-teste"),
     )
 
 

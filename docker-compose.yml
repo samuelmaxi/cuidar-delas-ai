@@ -34,8 +34,8 @@ services:
     #           count: all
     #           capabilities: [gpu]
 
-  # One-shot: baixa bge-m3 (sempre, o RAG precisa) e o modelo de chat CUIDAR_OLLAMA_PULL_MODEL
-  # (~3 GB na primeira vez; ficam no volume ollama_data).
+  # One-shot: baixa bge-m3, os embeddings do RAG (fica no volume ollama_data).
+  # O texto da explicação vem do Groq, não daqui.
   ollama-pull:
     image: ollama/ollama:latest
     depends_on:
@@ -44,7 +44,7 @@ services:
     environment:
       OLLAMA_HOST: http://ollama:11434
     entrypoint: ["/bin/sh", "-c"]
-    command: ["ollama pull bge-m3 && ollama pull ${CUIDAR_OLLAMA_PULL_MODEL:-qwen2.5:3b}"]
+    command: ["ollama pull bge-m3"]
     restart: "no"
 
   api:
