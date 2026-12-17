@@ -13,23 +13,24 @@ from cuidar_delas.relato.transcricao import (
 
 
 def test_detecta_com_acento_e_caixa():
-    t = detectar_termos("Senti um NÓDULO endurecido na mama esquerda", "mama")
-    assert t[0].nome.startswith("nódulo") and t[0].severidade == "alta"
-    assert "NÓDULO" in t[0].trecho
+    t = detectar_termos("Tive DIABETES gestacional na gravidez anterior", "dmg")
+    assert t[0].nome == "diabetes gestacional em gravidez anterior" and t[0].severidade == "alta"
+    assert "DIABETES" in t[0].trecho
 
 
 def test_sem_acento_tambem():
-    assert detectar_termos("tem um caroco no seio", "mama")
+    assert detectar_termos("minha mae e diabetica", "dmg")
 
 
 def test_filtra_por_fluxo_e_vazio():
-    assert detectar_termos("ciclo muito irregular", "mama") == []
+    assert detectar_termos("ciclo muito irregular", "dmg") == []
+    assert detectar_termos("tive diabetes gestacional", "sop") == []
     assert detectar_termos("", "sop") == []
 
 
 def test_ordena_por_severidade():
-    texto = "Tenho dor na mama. Também vi o mamilo para dentro."
-    assert [t.severidade for t in detectar_termos(texto, "mama")] == ["alta", "baixa"]
+    texto = "Meu pai é diabético. Sinto muita sede. O último exame deu glicemia alta."
+    assert [t.severidade for t in detectar_termos(texto, "dmg")] == ["alta", "media", "media"]
 
 
 def test_sop_detecta():
@@ -54,20 +55,21 @@ def test_transcricao_sem_chave():
 @pytest.mark.parametrize(
     ("texto", "fluxo", "nome"),
     [
-        ("Achei um caroço no meu seio.", "mama", "nódulo ou caroço na mama"),
-        ("Tem um caroço na minha mama", "mama", "nódulo ou caroço na mama"),
-        ("sinto um caroço no peito", "mama", "nódulo ou caroço na mama"),
-        ("um nódulo no peito", "mama", "nódulo ou caroço na mama"),
-        ("apareceu uma bolinha no seio", "mama", "nódulo ou caroço na mama"),
-        ("uma bolinha na mama", "mama", "nódulo ou caroço na mama"),
-        ("um carocinho na mama", "mama", "nódulo ou caroço na mama"),
-        ("um nódulo duro na mama", "mama", "nódulo ou caroço na mama"),
-        ("sai sangue do mamilo", "mama", "secreção mamilar com sangue"),
-        ("meu mamilo invertido", "mama", "retração do mamilo"),
-        ("o mamilo para dentro", "mama", "retração do mamilo"),
-        ("pele parecendo casca de laranja", "mama", "pele em casca de laranja"),
-        ("uma íngua na axila", "mama", "nódulo na axila"),
-        ("meu seio dói muito", "mama", "dor na mama"),
+        ("Tive diabetes gestacional na outra gravidez.", "dmg",
+         "diabetes gestacional em gravidez anterior"),
+        ("já tive diabetes gestacional", "dmg", "diabetes gestacional em gravidez anterior"),
+        ("tive DMG", "dmg", "diabetes gestacional em gravidez anterior"),
+        ("Meu exame de glicose alterado.", "dmg", "glicemia alterada"),
+        ("a glicemia de jejum deu alta, glicemia alta", "dmg", "glicemia alterada"),
+        ("o médico falou em pré-diabetes", "dmg", "glicemia alterada"),
+        ("tenho muita sede", "dmg", "sede e urina em excesso"),
+        ("estou urinando muito", "dmg", "sede e urina em excesso"),
+        ("minha mãe tem diabetes", "dmg", "histórico familiar de diabetes"),
+        ("tem diabetes na família", "dmg", "histórico familiar de diabetes"),
+        ("meu filho nasceu grande", "dmg", "bebê grande em gravidez anterior"),
+        ("ele nasceu com mais de 4 kg", "dmg", "bebê grande em gravidez anterior"),
+        ("tenho ovário policístico", "dmg", "síndrome dos ovários policísticos"),
+        ("engordei muito na gravidez", "dmg", "ganho de peso rápido na gestação"),
         ("não menstruo há meses", "sop", "ausência de menstruação há meses"),
         ("meu ciclo é muito irregular", "sop", "ciclos muito irregulares"),
         ("pelos no queixo", "sop", "pelos em excesso"),
@@ -83,16 +85,19 @@ def test_cobre_todos_os_termos_do_yaml():
     from cuidar_delas.relato.termos import _carregar
 
     assert {t["name"] for t in _carregar()} == {
-        "nódulo ou caroço na mama", "secreção mamilar com sangue", "retração do mamilo",
-        "pele em casca de laranja", "nódulo na axila", "dor na mama",
+        "diabetes gestacional em gravidez anterior", "glicemia alterada",
+        "sede e urina em excesso", "histórico familiar de diabetes",
+        "bebê grande em gravidez anterior", "síndrome dos ovários policísticos",
+        "ganho de peso rápido na gestação",
         "ausência de menstruação há meses", "ciclos muito irregulares", "pelos em excesso",
         "acne persistente", "dificuldade para engravidar",
     }  # e todos têm caso em test_cada_termo_detectado
 
 
-def test_dor_no_peito_cardiaca_nao_dispara_e_palavra_inteira():
-    assert detectar_termos("dor no peito esquerdo ao correr", "mama") == []
-    assert detectar_termos("tenho dificuldade de dormir", "mama") == []
+def test_palavra_comum_sozinha_nao_dispara_e_palavra_inteira():
+    assert detectar_termos("coloquei açúcar no café, tenho sede", "dmg") == []
+    assert detectar_termos("tenho dificuldade de dormir", "dmg") == []
+    assert detectar_termos("a sopa estava boa", "dmg") == []
 
 
 def test_parou_de_menstruar_exige_duracao():
@@ -189,7 +194,7 @@ def test_transcrever_sdk_ausente(monkeypatch, tmp_path):
         transcrever(audio, _cfg())
 
 
-@pytest.mark.parametrize("texto", ["Senti um nódulo", "tenho um caroço", "um calombo", "um carocinho"])
+@pytest.mark.parametrize("texto", ["hiperglicemia", "glicemia alta", "teste de glicose alterado"])
 def test_termo_sozinho_dispara_alta(texto):
-    achados = detectar_termos(texto, "mama")
-    assert "nódulo ou caroço na mama" in [t.nome for t in achados]
+    achados = detectar_termos(texto, "dmg")
+    assert [(t.nome, t.severidade) for t in achados] == [("glicemia alterada", "alta")]

@@ -1,24 +1,24 @@
 # Continuidade entre as fases
 
-O Cuidar Delas AI reaproveita o que cada fase do curso entregou e coloca tudo num cenário de saúde da mulher (mama e SOP). A coluna "Origem" cita os arquivos dos repositórios das fases anteriores; a coluna "Aqui" mostra onde a ideia vive neste repositório. Nenhum código foi copiado de outro projeto do grupo: o que veio foi reescrito para o cenário.
+O Cuidar Delas AI reaproveita o que cada fase do curso entregou e coloca tudo num cenário de saúde da mulher (diabetes gestacional e SOP). A coluna "Origem" cita os arquivos dos repositórios das fases anteriores; a coluna "Aqui" mostra onde a ideia vive neste repositório. Nenhum código foi copiado de outro projeto do grupo: o que veio foi reescrito para o cenário.
 
 ## Fase 1: métricas e erros
 
 | O que veio | Origem | Aqui |
 |---|---|---|
-| Métricas além da acurácia (recall, precisão, F1) e a discussão de falso negativo contra falso positivo | Relatório e notebooks da Fase 1 | `notebooks/01_mama_eda_modelos.ipynb`, `notebooks/02_sop_eda_modelos.ipynb`, `models/mama_metrics.json`, `models/sop_metrics.json` |
+| Métricas além da acurácia (recall, precisão, F1) e a discussão de falso negativo contra falso positivo | Relatório e notebooks da Fase 1 | `notebooks/01_dmg_eda_modelos.ipynb`, `notebooks/02_sop_eda_modelos.ipynb`, `models/dmg_metrics.json`, `models/sop_metrics.json` |
 
 ## Fase 2: ML, SHAP e API
 
 | O que veio | Origem (`diagnostico-medico-api/src/app/`) | Aqui |
 |---|---|---|
-| Definição das variáveis clínicas com faixa e tipo | `domain/features.py` | `src/cuidar_delas/ml/base.py` (`Feature`), `src/cuidar_delas/ml/mama.py`, `src/cuidar_delas/ml/sop.py` |
+| Definição das variáveis clínicas com faixa e tipo | `domain/features.py` | `src/cuidar_delas/ml/base.py` (`Feature`), `src/cuidar_delas/ml/dmg.py`, `src/cuidar_delas/ml/sop.py` |
 | Carga do modelo treinado em joblib, uma vez | `infrastructure/model_registry.py` | `src/cuidar_delas/ml/registry.py` |
 | Modelo da SOP e explicação SHAP | notebooks e `domain/` da Fase 2 | `scripts/treinar_sop.py`, `src/cuidar_delas/ml/sop.py`, `src/cuidar_delas/ml/base.py` (SHAP local) |
 | Fábrica de provedores de LLM (OpenAI, Anthropic, Gemini, Groq, Ollama) com fallback | `infrastructure/llm/factory.py` | `src/cuidar_delas/llm/fabrica.py` |
 | Logs estruturados | `core/logger.py` | `src/cuidar_delas/core/logger.py` |
 | Métricas Prometheus (`/metrics`) | `monitoring/` | `src/cuidar_delas/api/main.py` |
-| Estrutura FastAPI por versão e recurso | `api/v1/<recurso>/` | `src/cuidar_delas/api/v1/` (`mama/`, `sop/`, `transcricao/`, `auditoria/`) |
+| Estrutura FastAPI por versão e recurso | `api/v1/<recurso>/` | `src/cuidar_delas/api/v1/` (`dmg/`, `sop/`, `transcricao/`, `auditoria/`) |
 | CI no GitHub Actions | `.github/workflows` da Fase 2 | `.github/workflows/ci.yml` |
 
 ## Fase 3: LangGraph, RAG e auditoria
@@ -45,9 +45,9 @@ O Cuidar Delas AI reaproveita o que cada fase do curso entregou e coloca tudo nu
 
 ## Fase 5: o que é novo
 
-- Dois fluxos de saúde da mulher ponta a ponta (mama e SOP) no mesmo grafo: `src/cuidar_delas/grafo.py`.
+- Dois fluxos de saúde da mulher ponta a ponta (diabetes gestacional e SOP) no mesmo grafo: `src/cuidar_delas/grafo.py`.
 - Interface para a profissional: `ui/app.py`, `ui/cliente.py`.
-- Saída em linguagem de apoio, sem diagnóstico: "Prioridade de investigação" na mama e "Achados compatíveis com SOP" na SOP, com aviso fixo (`src/cuidar_delas/guardrails.py`).
+- Saída em linguagem de apoio, sem diagnóstico: "Prioridade de triagem de diabetes gestacional" no DMG e "Achados compatíveis com SOP" na SOP, com aviso fixo (`src/cuidar_delas/guardrails.py`).
 - Base de conhecimento pública em português: `knowledge/` e `knowledge/FONTES.md`.
 - Execução com um comando: `docker-compose.yml`.
-- Guia para trocar o modelo de mama: `docs/substituir-modelo-leo.md`.
+- Modelo de DMG vindo do estudo do Leo (CDC Natality 2023), com o guia de como trocá-lo por outro: `docs/modelo-dmg.md`.

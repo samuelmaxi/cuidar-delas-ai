@@ -1,4 +1,4 @@
-"""Rota de análise compartilhada pelos fluxos (mama/sop) e montagem da resposta."""
+"""Rota de análise compartilhada pelos fluxos (dmg/sop) e montagem da resposta."""
 
 from dataclasses import asdict
 

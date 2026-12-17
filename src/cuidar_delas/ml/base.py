@@ -1,4 +1,4 @@
-"""Contrato dos classificadores clínicos (mama, SOP, ...) e implementação sklearn + SHAP."""
+"""Contrato dos classificadores clínicos (DMG, SOP, ...) e implementação sklearn + SHAP."""
 
 import math
 from dataclasses import dataclass

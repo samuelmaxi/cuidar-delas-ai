@@ -2,141 +2,125 @@
 # então toda alteração sobe `version`. Comparação ignora caixa e acentos; sinônimos
 # casam como palavras inteiras, direto no texto livre.
 #
-# LIMITE CONHECIDO: não há tratamento de negação. "Não tenho nódulo na mama" ainda
+# LIMITE CONHECIDO: não há tratamento de negação. "Não tenho diabetes na família" ainda
 # sinaliza o termo; o `trecho` é exibido à profissional, que decide.
-version: 1.1.0
+#
+# Os termos de `dmg` cobrem justamente o que o modelo não vê (histórico familiar, DMG anterior,
+# glicemia, sintomas): o relato é o canal para a profissional ver esses sinais.
+version: 2.0.0
 
 terms:
-  - name: nódulo ou caroço na mama
+  - name: diabetes gestacional em gravidez anterior
     synonyms:
-      - nódulo
-      - caroço
-      - carocinho
-      - calombo
-      - nódulo na mama
-      - nódulo no seio
-      - nódulo no peito
-      - nódulo na minha mama
-      - nódulo no meu seio
-      - nódulo no meu peito
-      - caroço na mama
-      - caroço no seio
-      - caroço no peito
-      - caroço na minha mama
-      - caroço no meu seio
-      - caroço no meu peito
-      - carocinho na mama
-      - carocinho no seio
-      - carocinho no peito
-      - carocinho na minha mama
-      - carocinho no meu seio
-      - carocinho no meu peito
-      - bolinha na mama
-      - bolinha no seio
-      - bolinha no peito
-      - bolinha na minha mama
-      - bolinha no meu seio
-      - bolinha no meu peito
-      - calombo na mama
-      - calombo no seio
-      - calombo no peito
-      - calombo na minha mama
-      - calombo no meu seio
-      - calombo no meu peito
-      - nódulo duro na mama
-      - caroço duro na mama
-      - nódulo duro no seio
-      - caroço duro no seio
-      - nódulo endurecido
-      - caroço endurecido
+      - diabetes gestacional anterior
+      - dmg anterior
+      - tive diabetes gestacional
+      - tive dmg
+      - já tive diabetes gestacional
+      - diabetes gestacional na gravidez anterior
+      - diabetes gestacional na gravidez passada
+      - diabetes gestacional na outra gravidez
+      - diabetes gestacional na minha outra gravidez
+      - diabetes gestacional na gestação anterior
+      - diabetes na gravidez anterior
+      - diabetes na gravidez passada
+      - diabetes na outra gravidez
+      - tive diabetes na gravidez
+      - tive diabetes quando estava grávida
     severity: alta
-    fluxos: [mama]
+    fluxos: [dmg]
 
-  - name: secreção mamilar com sangue
+  - name: glicemia alterada
     synonyms:
-      - secreção com sangue
-      - secreção sanguinolenta
-      - sangue no mamilo
-      - sangue no bico do peito
-      - sangramento no mamilo
-      - sangue saindo do mamilo
-      - sai sangue do mamilo
-      - sai sangue do peito
-      - sai sangue do seio
-      - líquido com sangue no mamilo
-      - mamilo sangrando
+      - glicemia alta
+      - glicemia alterada
+      - glicemia elevada
+      - glicemia de jejum alterada
+      - glicose alta
+      - glicose alterada
+      - glicose elevada
+      - açúcar alto no sangue
+      - açúcar no sangue alto
+      - teste de glicose alterado
+      - exame de glicose alterado
+      - hiperglicemia
+      - pré-diabetes
+      - intolerância à glicose
     severity: alta
-    fluxos: [mama]
+    fluxos: [dmg]
 
-  - name: retração do mamilo
+  - name: sede e urina em excesso
     synonyms:
-      - retração do mamilo
-      - mamilo para dentro
-      - mamilo pra dentro
-      - mamilo invertido
-      - mamilo afundado
-      - mamilo retraído
-      - mamilo virado para dentro
-      - bico do peito para dentro
-      - bico do peito pra dentro
-      - bico do peito afundado
-      - bico do seio para dentro
-    severity: alta
-    fluxos: [mama]
-
-  - name: pele em casca de laranja
-    synonyms:
-      - casca de laranja
-      - pele de laranja
-      - pele da mama enrugada
-      - pele da mama esburacada
-      - pele do seio enrugada
-      - pele do seio com furinhos
-      - pele do peito enrugada
-    severity: alta
-    fluxos: [mama]
-
-  - name: nódulo na axila
-    synonyms:
-      - nódulo na axila
-      - nódulo no sovaco
-      - nódulo debaixo do braço
-      - nódulo embaixo do braço
-      - caroço na axila
-      - caroço no sovaco
-      - caroço debaixo do braço
-      - caroço embaixo do braço
-      - bolinha na axila
-      - bolinha no sovaco
-      - bolinha debaixo do braço
-      - bolinha embaixo do braço
-      - íngua na axila
-      - íngua no sovaco
-      - íngua debaixo do braço
-      - íngua embaixo do braço
-      - ínguas na axila
-      - ínguas no sovaco
-      - ínguas debaixo do braço
-      - ínguas embaixo do braço
+      - sede excessiva
+      - muita sede
+      - sede demais
+      - sede o tempo todo
+      - sede toda hora
+      - urino muito
+      - urinando muito
+      - muito xixi
+      - xixi toda hora
+      - vontade de urinar toda hora
+      - poliúria
+      - polidipsia
     severity: media
-    fluxos: [mama]
+    fluxos: [dmg]
 
-  - name: dor na mama
+  - name: histórico familiar de diabetes
     synonyms:
-      - dor na mama
-      - dor no seio
-      - dor na minha mama
-      - dor no meu seio
-      - dor nas mamas
-      - dor nos seios
-      - mama dolorida
-      - seio dolorido
-      - mama doendo
-      - seio doendo
-      - minha mama dói
-      - meu seio dói
+      - diabetes na família
+      - diabetes na minha família
+      - histórico familiar de diabetes
+      - histórico de diabetes na família
+      - casos de diabetes na família
+      - mãe diabética
+      - pai diabético
+      - minha mãe é diabética
+      - meu pai é diabético
+      - minha mãe tem diabetes
+      - meu pai tem diabetes
+      - minha avó é diabética
+      - meu avô é diabético
+      - minha irmã é diabética
+      - meu irmão é diabético
+      - familiar com diabetes
+      - parente com diabetes
+    severity: media
+    fluxos: [dmg]
+
+  - name: bebê grande em gravidez anterior
+    synonyms:
+      - macrossomia
+      - bebê grande na gravidez anterior
+      - bebê anterior nasceu grande
+      - meu filho nasceu grande
+      - minha filha nasceu grande
+      - nasceu com mais de 4 kg
+      - nasceu com mais de 4kg
+      - nasceu com mais de 4 quilos
+      - bebê de mais de 4 quilos
+    severity: media
+    fluxos: [dmg]
+
+  - name: síndrome dos ovários policísticos
+    synonyms:
+      - síndrome dos ovários policísticos
+      - ovário policístico
+      - ovários policísticos
+      - tenho sop
+      - diagnóstico de sop
+    severity: media
+    fluxos: [dmg]
+
+  - name: ganho de peso rápido na gestação
+    synonyms:
+      - ganhei muito peso
+      - engordei muito na gravidez
+      - engordei muito na gestação
+      - ganho de peso excessivo
+      - ganho de peso rápido
     severity: baixa
-    fluxos: [mama]
+    fluxos: [dmg]
 
   - name: ausência de menstruação há meses
     synonyms:

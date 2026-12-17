@@ -1,0 +1,8 @@
+# Dados do CDC (≈ 230 MB o ZIP e ≈ 4,9 GB extraído): são baixados pelo notebook
+Base/dados_natalidade/
+dados_natalidade/
+
+# Ambiente virtual e caches
+.venv/
+__pycache__/
+.ipynb_checkpoints/

@@ -1,0 +1,10 @@
+# Dependências do notebook (instale com: pip install -r requirements.txt)
+# Testado com Python 3.14, numpy 2.5, pandas 3.1, scikit-learn 1.8, matplotlib 3.11, shap 0.54
+numpy
+pandas
+scikit-learn
+matplotlib
+shap
+joblib
+requests
+ipykernel

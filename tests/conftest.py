@@ -13,10 +13,11 @@ from cuidar_delas.ml.registry import get_classificador
 
 
 @pytest.fixture
-def resultado_mama():
+def resultado_dmg():
     return ResultadoClassificacao(
         True, 0.82, "alta",
-        [Fator("radius_mean", "Raio médio", 18.0, 0.21), Fator("texture_mean", "Textura", 20.1, -0.04)],
+        [Fator("imc_pregestacional", "IMC pré-gestacional", 35.4, 0.21),
+         Fator("idade_mae", "Idade da mãe", 25.0, -0.04)],
     )
 
 
@@ -24,9 +25,9 @@ def resultado_mama():
 def docs_fake():
     return [
         Document(
-            page_content="Nódulo palpável requer avaliação por imagem.",
-            metadata={"titulo": "Diretrizes de Mama", "ano": 2023, "pagina": 12,
-                      "arquivo": "mama.pdf", "tema": "mama"},
+            page_content="A glicemia de jejum alterada requer confirmação diagnóstica.",
+            metadata={"titulo": "Diretrizes de DMG", "ano": 2023, "pagina": 12,
+                      "arquivo": "dmg.pdf", "tema": "dmg"},
         ),
         Document(
             page_content="SOP exige critérios de Rotterdam.",
@@ -60,8 +61,10 @@ def _vectorstore():
         Document(page_content=texto, metadata={"titulo": titulo, "ano": 2023, "pagina": p,
                                                "arquivo": f"{tema}.pdf", "tema": tema})
         for texto, titulo, p, tema in [
-            ("Nódulo palpável requer avaliação por imagem.", "Diretrizes de Mama", 12, "mama"),
-            ("Mamografia é o exame de rastreamento.", "Diretrizes de Mama", 13, "mama"),
+            ("A glicemia de jejum alterada requer confirmação diagnóstica.", "Diretrizes de DMG",
+             12, "dmg"),
+            ("O TOTG de 75 g é o teste de rastreamento entre 24 e 28 semanas.",
+             "Diretrizes de DMG", 13, "dmg"),
             ("SOP exige critérios de Rotterdam.", "Consenso SOP", 3, "sop"),
             ("Ciclos irregulares e hiperandrogenismo.", "Consenso SOP", 4, "sop"),
         ]

@@ -7,7 +7,7 @@ _ESPACOS = re.compile(r"\s+")
 
 
 def normalize(texto: str) -> str:
-    """``"  Nódulo  NA mama "`` -> ``"nodulo na mama"``."""
+    """``"  Glicemia  ALTA "`` -> ``"glicemia alta"``."""
     sem_acento = "".join(c for c in unicodedata.normalize("NFKD", texto) if not unicodedata.combining(c))
     return _ESPACOS.sub(" ", sem_acento.casefold()).strip()
 

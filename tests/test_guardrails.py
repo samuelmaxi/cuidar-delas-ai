@@ -25,14 +25,15 @@ def test_garrafas_nao_sinaliza():
 
 
 def test_linguagem_diagnostica_sinalizada():
-    texto, alertas = aplicar_guardrails("O achado é maligno e ela tem câncer.")
+    texto, alertas = aplicar_guardrails("O resultado confirma que ela tem diabetes gestacional.")
     assert alertas == ["diagnostico_detectado"]
     assert "linguagem diagnóstica" in texto and texto.endswith(DISCLAIMER)
 
 
 def test_texto_sem_diagnostico_nao_sinaliza_diagnostico():
-    _, alertas = aplicar_guardrails("Prioridade de investigação alta; avaliar com exame.")
-    assert "diagnostico_detectado" not in alertas
+    _, alertas = aplicar_guardrails(
+        "Prioridade de triagem alta; a resistência à insulina e o IMC pesaram no escore.")
+    assert alertas == []
 
 
 def test_conduta_sem_dose_sinalizada():
@@ -55,6 +56,22 @@ def test_exame_hormonal_nao_sinaliza():
 def test_escore_como_probabilidade_sinalizado():
     _, alertas = aplicar_guardrails("O escore de 97% indica uma alta probabilidade de SOP.")
     assert alertas == ["diagnostico_detectado"]
+
+
+def test_escore_como_chance_de_dmg_sinalizado():
+    _, alertas = aplicar_guardrails("O escore de 93% indica 93% de chance de diabetes gestacional.")
+    assert alertas == ["diagnostico_detectado"]
+
+
+def test_conduta_de_dmg_sinalizada():
+    assert detectar_prescricao("Considerar iniciar insulina se a glicemia persistir alta.")
+    assert detectar_prescricao("Os hipoglicemiantes orais podem ser uma opção.")
+    assert detectar_prescricao("Avaliar glibenclamida.")
+
+
+def test_exame_e_dieta_de_dmg_nao_sinalizam():
+    assert not detectar_prescricao("Antecipar a glicemia de jejum e o TOTG de 75 g; orientar dieta.")
+    assert not detectar_prescricao("A resistência à insulina é um fator de risco.")
 
 
 def test_inducao_de_sangramento_sinalizada():

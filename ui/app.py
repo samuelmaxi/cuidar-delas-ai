@@ -16,7 +16,7 @@ from cliente import ClienteAPI, ErroAPI
 from cuidar_delas.core.config import get_settings
 from cuidar_delas.guardrails import DISCLAIMER
 
-FLUXOS = {"Câncer de mama — prioridade de investigação": "mama",
+FLUXOS = {"Diabetes gestacional — prioridade de triagem": "dmg",
           "SOP — achados compatíveis": "sop"}
 CORES_SEV = {"alta": "#C0392B", "media": "#D68910", "baixa": "#7F8C8D"}
 ROTULOS_SEV = {"alta": "alta", "media": "média", "baixa": "baixa"}

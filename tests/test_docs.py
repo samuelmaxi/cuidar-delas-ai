@@ -1,19 +1,20 @@
+import json
 import re
 from pathlib import Path
 
 RAIZ = Path(__file__).parent.parent
-README = (RAIZ / "README.md").read_text()
-TUTORIAL = (RAIZ / "docs" / "substituir-modelo-leo.md").read_text()
-CONTINUIDADE = (RAIZ / "docs" / "continuidade-fases.md").read_text()
+README = (RAIZ / "README.md").read_text(encoding="utf-8")
+TUTORIAL = (RAIZ / "docs" / "modelo-dmg.md").read_text(encoding="utf-8")
+CONTINUIDADE = (RAIZ / "docs" / "continuidade-fases.md").read_text(encoding="utf-8")
 
-# Arquivos da tabela "Como substituir pelo modelo do Leo" da spec.
+# Arquivos que o guia de troca de modelo precisa citar.
 ARQUIVOS_DA_SPEC = [
-    "notebooks/01_mama_eda_modelos.ipynb",
-    "data/mama/",
-    "models/mama.joblib",
-    "models/mama_metrics.json",
-    "src/cuidar_delas/ml/mama.py",
-    "src/cuidar_delas/api/v1/mama/schemas.py",
+    "notebooks/01_dmg_eda_modelos.ipynb",
+    "data/dmg/",
+    "models/dmg.joblib",
+    "models/dmg_metrics.json",
+    "src/cuidar_delas/ml/dmg.py",
+    "src/cuidar_delas/api/v1/dmg/schemas.py",
     "ui/app.py",
     "src/cuidar_delas/relato/termos_criticos.yaml",
     "knowledge/",
@@ -31,13 +32,18 @@ def test_readme_tem_comandos_de_execucao_e_link_do_tutorial():
                 "docker compose run --rm api python -m cuidar_delas.rag.ingest",
                 "http://localhost:8501"):
         assert cmd in README
-    assert "docs/substituir-modelo-leo.md" in README
+    assert "docs/modelo-dmg.md" in README
     assert "docs/continuidade-fases.md" in README
 
 
 def test_readme_tem_aviso_e_numeros_das_metricas():
     assert "Não faz diagnóstico, não prescreve" in README
-    assert "0.9386" in README  # acurácia de teste da mama (random forest)
+    # recall de CV e de teste (4 casas) de cada modelo, de cada fluxo, vêm dos JSONs
+    for fluxo in ("dmg", "sop"):
+        metricas = json.loads((RAIZ / "models" / f"{fluxo}_metrics.json").read_text(encoding="utf-8"))
+        for nome, m in metricas["modelos"].items():
+            for chave in ("cv_recall", "teste_recall", "teste_acuracia"):
+                assert f"{m[chave]:.4f}" in README, (fluxo, nome, chave)
 
 
 def test_tutorial_cita_todos_os_arquivos_da_spec():

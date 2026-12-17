@@ -6,3 +6,7 @@ __pycache__/
 .superpowers/
 .venv/
 logs/
+# dados do CDC baixados por scripts/baixar_dmg.py (≈ 5 GB) e saída do notebook de estudo
+data/dmg/*
+!data/dmg/README.md
+notebooks/modelo_dmg_*.joblib

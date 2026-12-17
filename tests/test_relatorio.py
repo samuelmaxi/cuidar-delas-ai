@@ -13,7 +13,7 @@ def test_tem_secao(secao):
     assert f"\n## {secao}\n" in TEXTO
 
 
-@pytest.mark.parametrize("fluxo", ["mama", "sop"])
+@pytest.mark.parametrize("fluxo", ["dmg", "sop"])
 def test_recalls_batem_com_json(fluxo):
     metricas = json.loads((RAIZ / "models" / f"{fluxo}_metrics.json").read_text(encoding="utf-8"))
     for nome, m in metricas["modelos"].items():
