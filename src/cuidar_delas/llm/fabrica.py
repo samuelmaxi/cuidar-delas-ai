@@ -60,7 +60,7 @@ def criar_llm(settings: Settings) -> BaseChatModel:
         if not sep or not modelo.strip():
             raise ConfiguracaoLLMError(
                 f"Fallback '{item}' inválido: use o formato provedor:modelo "
-                "(ex.: groq:llama-3.3-70b-versatile)."
+                "(ex.: groq:openai/gpt-oss-20b)."
             )
         fallbacks.append(_criar_um(provedor, modelo.strip(), settings))
     return principal.with_fallbacks(fallbacks) if fallbacks else principal

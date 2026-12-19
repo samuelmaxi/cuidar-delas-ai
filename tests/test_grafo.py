@@ -30,7 +30,7 @@ def test_detalhe_da_auditoria_e_json_puro(deps):
     detalhe = deps.auditoria.chamadas[0]["detalhe"]
     assert json.loads(json.dumps(detalhe)) == detalhe  # sem default=str
     assert detalhe["resultado"]["rotulo"].endswith("alta") and detalhe["resultado"]["fatores"]
-    assert detalhe["termos"][0]["nome"] and detalhe["llm"] == "ollama/qwen2.5:3b"
+    assert detalhe["termos"][0]["nome"] and detalhe["llm"] == "groq/openai/gpt-oss-120b"
     assert detalhe["documentos"] and "trecho" not in detalhe["documentos"][0]
     assert detalhe["relato"] == "senti um nódulo na mama" and detalhe["explicacao"]
 

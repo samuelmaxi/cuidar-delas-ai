@@ -1,4 +1,5 @@
 import pytest
+from langchain_groq import ChatGroq
 
 from cuidar_delas.core.config import Settings
 from cuidar_delas.llm.fabrica import ConfiguracaoLLMError, criar_llm, descricao_llm
@@ -22,24 +23,29 @@ def test_provedor_sem_chave(monkeypatch):
         criar_llm(Settings(llm_provider="groq"))
 
 
-def test_fallback_sem_modelo():
+def test_fallback_sem_modelo(monkeypatch):
+    monkeypatch.setenv("GROQ_API_KEY", "x")
     with pytest.raises(ConfiguracaoLLMError, match="provedor:modelo"):
         criar_llm(Settings(llm_fallback_providers="groq"))
 
 
 def test_fallback_com_chave(monkeypatch):
     monkeypatch.setenv("GROQ_API_KEY", "x")
-    llm = criar_llm(Settings(llm_fallback_providers="groq:llama-3.3-70b-versatile"))
+    llm = criar_llm(Settings(llm_fallback_providers="groq:openai/gpt-oss-20b"))
     assert len(llm.fallbacks) == 1
 
 
-def test_ollama_e_descricao():
-    s = Settings()
-    assert criar_llm(s) is not None and descricao_llm(s) == "ollama/qwen2.5:3b"
+def test_padrao_e_groq(monkeypatch):
+    monkeypatch.setenv("GROQ_API_KEY", "x")
+    s = Settings(_env_file=None)
+    llm = criar_llm(s)
+    assert isinstance(llm, ChatGroq) and llm.model_name == "openai/gpt-oss-120b"
+    assert llm.request_timeout == 30 and descricao_llm(s) == "groq/openai/gpt-oss-120b"
 
 
 def test_ollama_timeout_no_cliente():
-    assert criar_llm(Settings(_env_file=None)).client_kwargs["timeout"] == 120
+    s = Settings(_env_file=None, llm_provider="ollama", llm_model="qwen2.5:3b", llm_timeout=120)
+    assert criar_llm(s).client_kwargs["timeout"] == 120
 
 
 def test_prompt_regra_nao_e_probabilidade_de_doenca_e_relato_delimitado(resultado_mama):
